@@ -111,10 +111,12 @@ def test_build_mcp_server_falls_back_to_standalone_fastmcp(monkeypatch):
     pytest.importorskip("fastmcp")
     real_import = builtins.__import__
 
-    def fake_import(name, *args, **kwargs):
-        if name == "mcp" or name.startswith("mcp."):
+    def fake_import(name, globals=None, *args, **kwargs):
+        # Hidden from whoosh.mcp only: fastmcp itself depends on `mcp`.
+        importer = (globals or {}).get("__name__")
+        if importer == "whoosh.mcp" and (name == "mcp" or name.startswith("mcp.")):
             raise ModuleNotFoundError(f"No module named {name!r}")
-        return real_import(name, *args, **kwargs)
+        return real_import(name, globals, *args, **kwargs)
 
     monkeypatch.setattr(builtins, "__import__", fake_import)
     server = build_mcp_server(SearchCore.build())
