@@ -727,7 +727,7 @@ def test_numeric_setstate_legacy_no_minmax():
 
 def test_valid_date_string():
     """Can parse a valid date string and return a NumericRange query with the parsed date as the value"""
-    import datetime
+    import datetime as dt
 
     from whoosh.fields import DATETIME, datetime_to_long
     from whoosh.query import NumericRange
@@ -742,13 +742,11 @@ def test_valid_date_string():
     query = field.parse_query("date", date_string)
 
     # Define the expected start and end dates
-    expected_start = datetime_to_long(
-        datetime.datetime(2022, 1, 1, tzinfo=timezone.utc)
-    )
+    expected_start = datetime_to_long(dt.datetime(2022, 1, 1, tzinfo=timezone.utc))
     expected_end = datetime_to_long(
-        datetime.datetime(2022, 1, 1, tzinfo=timezone.utc)
-        + datetime.timedelta(days=1)
-        - datetime.timedelta(microseconds=1)
+        dt.datetime(2022, 1, 1, tzinfo=timezone.utc)
+        + dt.timedelta(days=1)
+        - dt.timedelta(microseconds=1)
     )
 
     # Check that the query is a NumericRange query with the parsed date as the value

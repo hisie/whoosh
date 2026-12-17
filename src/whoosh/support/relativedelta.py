@@ -9,7 +9,7 @@ __author__ = "Gustavo Niemeyer <gustavo@niemeyer.net>"
 __license__ = "PSF License"
 
 import calendar
-import datetime
+import datetime as dt
 
 __all__ = ["relativedelta", "MO", "TU", "WE", "TH", "FR", "SA", "SU"]
 
@@ -135,13 +135,13 @@ class relativedelta:
         microsecond=None,
     ):
         if dt1 and dt2:
-            if not isinstance(dt1, datetime.date) or not isinstance(dt2, datetime.date):
+            if not isinstance(dt1, dt.date) or not isinstance(dt2, dt.date):
                 raise TypeError("relativedelta only diffs datetime/date")
             if type(dt1) is not type(dt2):
-                if not isinstance(dt1, datetime.datetime):
-                    dt1 = datetime.datetime.fromordinal(dt1.toordinal())
-                elif not isinstance(dt2, datetime.datetime):
-                    dt2 = datetime.datetime.fromordinal(dt2.toordinal())
+                if not isinstance(dt1, dt.datetime):
+                    dt1 = dt.datetime.fromordinal(dt1.toordinal())
+                elif not isinstance(dt2, dt.datetime):
+                    dt2 = dt.datetime.fromordinal(dt2.toordinal())
             self.years = 0
             self.months = 0
             self.days = 0
@@ -271,10 +271,10 @@ class relativedelta:
             self.years = 0
 
     def __radd__(self, other):
-        if not isinstance(other, datetime.date):
+        if not isinstance(other, dt.date):
             raise TypeError("unsupported type for add operation")
-        elif self._has_time and not isinstance(other, datetime.datetime):
-            other = datetime.datetime.fromordinal(other.toordinal())
+        elif self._has_time and not isinstance(other, dt.datetime):
+            other = dt.datetime.fromordinal(other.toordinal())
         year = (self.year or other.year) + self.years
         month = self.month or other.month
         if self.months:
@@ -295,7 +295,7 @@ class relativedelta:
         days = self.days
         if self.leapdays and month > 2 and calendar.isleap(year):
             days += self.leapdays
-        ret = other.replace(**repl) + datetime.timedelta(
+        ret = other.replace(**repl) + dt.timedelta(
             days=days,
             hours=self.hours,
             minutes=self.minutes,
@@ -310,7 +310,7 @@ class relativedelta:
             else:
                 jumpdays += (ret.weekday() - weekday) % 7
                 jumpdays *= -1
-            ret += datetime.timedelta(days=jumpdays)
+            ret += dt.timedelta(days=jumpdays)
         return ret
 
     def __rsub__(self, other):

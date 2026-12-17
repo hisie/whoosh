@@ -646,15 +646,13 @@ def build_parser() -> argparse.ArgumentParser:
         prog="whoosh",
         description="Full-text search a folder of files, powered by Whoosh "
         "(pure-Python, no server).",
-        epilog="Docs, examples, and source: "
-        "https://github.com/hisie/whoosh",
+        epilog="Docs, examples, and source: https://github.com/hisie/whoosh",
     )
     p.add_argument(
         "-V",
         "--version",
         action="version",
-        version=f"%(prog)s {__version_str__} "
-        "(https://github.com/hisie/whoosh)",
+        version=f"%(prog)s {__version_str__} (https://github.com/hisie/whoosh)",
     )
     sub = p.add_subparsers(dest="command", required=True)
 

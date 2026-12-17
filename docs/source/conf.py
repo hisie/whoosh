@@ -43,9 +43,7 @@ master_doc = "index"
 
 # General information about the project.
 project = "Whoosh"
-copyright = (
-    "2007-2012 Matt Chaput and contributors; whoosh3 by Priya Sundaram; whoosh4 by Diego Cebrian"
-)
+copyright = "2007-2012 Matt Chaput and contributors; whoosh3 by Priya Sundaram; whoosh4 by Diego Cebrian"
 
 # Canonical base URL for the published docs (helps search-engine indexing).
 html_baseurl = "https://hisie.github.io/whoosh/docs/"

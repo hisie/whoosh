@@ -70,6 +70,7 @@ uv pip install whoosh4
 
 ```python
 import whoosh
+
 print(whoosh.versionstring())
 ```
 
@@ -245,4 +246,3 @@ pytest
 ## License
 
 BSD 2-Clause. Copyright © Matt Chaput and contributors. See [LICENSE.txt](LICENSE.txt).
-

@@ -31,7 +31,7 @@ Contains functions and classes related to fields.
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import fnmatch
 import re
 import struct
@@ -957,7 +957,7 @@ class DATETIME(NUMERIC):
             x = self._parse_datestring(x)
             x = floor(x)  # this makes most sense (unspecified = lowest)
 
-        if isinstance(x, datetime.datetime):
+        if isinstance(x, dt.datetime):
             return datetime_to_long(x)
         elif isinstance(x, bytes):
             return x
@@ -971,14 +971,14 @@ class DATETIME(NUMERIC):
             x = x[0]
         return self.prepare_datetime(x)
 
-    def from_column_value(self, x: Any) -> datetime.datetime:
+    def from_column_value(self, x: Any) -> dt.datetime:
         return long_to_datetime(x)
 
     def to_bytes(self, x: Any, shift: int = 0) -> bytes:
         x = self.prepare_datetime(x)
         return NUMERIC.to_bytes(self, x, shift=shift)
 
-    def from_bytes(self, bs: bytes) -> datetime.datetime:
+    def from_bytes(self, bs: bytes) -> dt.datetime:
         x = NUMERIC.from_bytes(self, bs)
         return long_to_datetime(x)
 

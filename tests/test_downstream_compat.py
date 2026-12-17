@@ -15,7 +15,7 @@ If any of these break we want CI to be red before a release ships, because a
 regression here means a painful migration for downstream users.
 """
 
-import datetime
+import datetime as dt
 import tempfile
 
 import pytest
@@ -74,8 +74,8 @@ def _build_index(path):
         content="electricity invoice for march",
         correspondent="Utility Co",
         tag="bills,utilities",
-        created=datetime.datetime(2023, 3, 15),
-        added=datetime.datetime(2023, 3, 16),
+        created=dt.datetime(2023, 3, 15),
+        added=dt.datetime(2023, 3, 16),
         has_type=True,
     )
     writer.add_document(
@@ -84,8 +84,8 @@ def _build_index(path):
         content="annual service contract renewal",
         correspondent="Service Inc",
         tag="contracts",
-        created=datetime.datetime(2024, 1, 5),
-        added=datetime.datetime(2024, 1, 6),
+        created=dt.datetime(2024, 1, 5),
+        added=dt.datetime(2024, 1, 6),
         has_type=True,
     )
     writer.commit()
@@ -104,7 +104,7 @@ def test_paperless_style_query_and_highlight():
 
     with ix.searcher(weighting=TF_IDF()) as s:
         parser = MultifieldParser(["content", "title", "correspondent"], ix.schema)
-        parser.add_plugin(DateParserPlugin(basedate=datetime.datetime(2024, 6, 1)))
+        parser.add_plugin(DateParserPlugin(basedate=dt.datetime(2024, 6, 1)))
 
         # Plain term query.
         results = s.search(parser.parse("invoice"))
@@ -133,7 +133,7 @@ def test_iso_date_parsing_for_search_apps(datestr):
     """ISO-8601 dates in query strings must parse (used by date-range search)."""
     from whoosh.qparser.dateparse import English
 
-    parsed = English().date_from(datestr, datetime.datetime(2024, 6, 1))
+    parsed = English().date_from(datestr, dt.datetime(2024, 6, 1))
     assert parsed is not None
 
 

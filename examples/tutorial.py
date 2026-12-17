@@ -5,7 +5,7 @@ Run me:  python examples/tutorial.py
 Companion to TUTORIAL.md. Uses an in-memory index so it leaves nothing behind.
 """
 
-import datetime
+import datetime as dt
 
 from whoosh import query, sorting
 from whoosh.fields import DATETIME, ID, KEYWORD, NUMERIC, TEXT, Schema
@@ -33,21 +33,21 @@ def build_index():
         title="Cheap red widget",
         tags="red,widget",
         price=5,
-        added=datetime.datetime(2024, 1, 1),
+        added=dt.datetime(2024, 1, 1),
     )
     w.add_document(
         id="2",
         title="Premium blue widget",
         tags="blue,widget,premium",
         price=50,
-        added=datetime.datetime(2024, 6, 1),
+        added=dt.datetime(2024, 6, 1),
     )
     w.add_document(
         id="3",
         title="Red gadget deluxe",
         tags="red,gadget",
         price=25,
-        added=datetime.datetime(2024, 3, 1),
+        added=dt.datetime(2024, 3, 1),
     )
     w.commit()
 
@@ -58,7 +58,7 @@ def build_index():
         title="Cheap red widget v2",
         tags="red,widget",
         price=6,
-        added=datetime.datetime(2024, 1, 2),
+        added=dt.datetime(2024, 1, 2),
     )
     w.commit()
     return ix
