@@ -30,7 +30,7 @@ Design notes
 * The LlamaIndex adapter is intentionally thin and is built lazily by
   :func:`make_whoosh_llamaindex_retriever`, so importing this module never
   requires ``llama-index-core``. Install the optional dependency with
-  ``pip install "whoosh3[llamaindex]"`` (or ``pip install llama-index-core``).
+  ``pip install "whoosh4[llamaindex]"`` (or ``pip install llama-index-core``).
 * For true *hybrid* search, drop this retriever and your vector retriever into
   LlamaIndex's ``QueryFusionRetriever``; it does Reciprocal Rank Fusion for you.
 """
@@ -63,7 +63,7 @@ def make_whoosh_llamaindex_retriever(core: WhooshSearch, k: int = 4):
     except ImportError as exc:  # pragma: no cover - exercised only without the dep
         raise ImportError(
             "make_whoosh_llamaindex_retriever needs llama-index-core. "
-            'Install it with:  pip install "whoosh3[llamaindex]"'
+            'Install it with:  pip install "whoosh4[llamaindex]"'
         ) from exc
 
     class WhooshLlamaIndexRetriever(BaseRetriever):

@@ -16,7 +16,7 @@ top is deliberately thin.
 
 Run it
 -------
-    pip install "whoosh3" fastapi "uvicorn[standard]"
+    pip install "whoosh4" fastapi "uvicorn[standard]"
     uvicorn fastapi_app:app --reload
 
 Then, in another terminal::
@@ -34,7 +34,7 @@ Then, in another terminal::
 
 Interactive docs are served at http://localhost:8000/docs
 
-Whoosh is BSD-licensed. This example targets whoosh3 >= 3.1.0.
+Whoosh is BSD-licensed. This example targets whoosh3 >= 3.1.0 or whoosh4.
 """
 
 from __future__ import annotations
@@ -178,7 +178,7 @@ if FastAPI is not None:
 
     app = FastAPI(
         title="Whoosh Search API",
-        description="A minimal full-text search API powered by whoosh3.",
+        description="A minimal full-text search API powered by whoosh4.",
         version="1.0.0",
         lifespan=lifespan,
     )

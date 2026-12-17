@@ -12,7 +12,7 @@ cores -- no C extension required. This is the classic search-server shape: many
 concurrent read-only requests against one shared index.
 
 This example follows the per-object concurrency contract exactly
-(https://priya-sundaram-dev.github.io/whoosh/docs/threads.html):
+(https://hisie.github.io/whoosh/docs/threads.html):
 
   * A built ``Index`` is read-only after creation and safe to share across
     threads -- every worker opens its searcher *from the one shared index*.

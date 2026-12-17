@@ -3,7 +3,7 @@ build-backend = "setuptools.build_meta"
 requires = [ "setuptools>=77" ]
 
 [project]
-name = "whoosh3"
+name = "whoosh4"
 description = """\
   Fast, pure-Python full-text indexing, search, and spell-checking library — the actively maintained Whoosh, running \
   on Python 3.10-3.14.\
@@ -25,7 +25,7 @@ keywords = [
 ]
 license = "BSD-2-Clause"
 maintainers = [
-  { name = "Priya Sundaram" },
+  { name = "Diego Cebrian" },
 ]
 authors = [
   { name = "Matt Chaput", email = "matt@whoosh.ca" },
@@ -54,11 +54,11 @@ optional-dependencies.llamaindex = [ "llama-index-core>=0.10" ]
 # whoosh.mcp supports both official SDK majors (1.x FastMCP and 2.x MCPServer),
 # so no upper bound is needed. For the standalone package use the `fastmcp` extra.
 optional-dependencies.mcp = [ "mcp>=1" ]
-urls.Changelog = "https://github.com/priya-sundaram-dev/whoosh/blob/main/CHANGELOG.md"
-urls.Documentation = "https://priya-sundaram-dev.github.io/whoosh/"
-urls.Homepage = "https://github.com/priya-sundaram-dev/whoosh"
-urls.Issues = "https://github.com/priya-sundaram-dev/whoosh/issues"
-urls.Repository = "https://github.com/priya-sundaram-dev/whoosh"
+urls.Changelog = "https://github.com/hisie/whoosh/blob/main/CHANGELOG.md"
+urls.Documentation = "https://hisie.github.io/whoosh/"
+urls.Homepage = "https://github.com/hisie/whoosh"
+urls.Issues = "https://github.com/hisie/whoosh/issues"
+urls.Repository = "https://github.com/hisie/whoosh"
 scripts.whoosh = "whoosh.cli:main"
 scripts.whoosh-mcp = "whoosh.mcp:main"
 

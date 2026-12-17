@@ -4,7 +4,7 @@ Runnable demo: use Whoosh as a LlamaIndex retriever (lexical / BM25).
 The integration itself is shipped as a first-class module,
 :mod:`whoosh.llamaindex`, so you don't need this file to use it -- just::
 
-    pip install "whoosh3[llamaindex]"
+    pip install "whoosh4[llamaindex]"
 
     from whoosh.llamaindex import WhooshSearch, make_whoosh_llamaindex_retriever
 

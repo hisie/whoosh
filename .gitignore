@@ -19,7 +19,7 @@ eggs/
 /.codiumai.local.toml
 docs/_build/
 .venv/
-demo/whoosh3-*-py2.py3-none-any.whl
+demo/whoosh4-*-py2.py3-none-any.whl
 
 # Index directories created by examples (static_site_search.py, etc.)
 /site_index/

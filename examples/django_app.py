@@ -27,7 +27,7 @@ Run it
 This is a single-file Django project (settings, URLs, and views all live
 here) so it runs without a full ``startproject`` layout::
 
-    pip install "whoosh3" django
+    pip install "whoosh4" django
     python django_app.py runserver
 
 Then, in another terminal::
@@ -72,7 +72,7 @@ example serialises writes behind a lock and opens a fresh ``searcher()`` per
 request. For write-heavy apps, funnel writes through a single background
 thread or use :class:`whoosh.writing.AsyncWriter`.
 
-Whoosh is BSD-licensed. This example targets whoosh3 >= 3.1.0.
+Whoosh is BSD-licensed. This example targets whoosh3 >= 3.1.0 or whoosh4.
 """
 
 from __future__ import annotations

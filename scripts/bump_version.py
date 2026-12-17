@@ -98,7 +98,7 @@ def set_version(new: str) -> None:
     mnt = _read(MAINTAINED_HTML)
     mnt = _sub_once(
         mnt,
-        r"(whoosh3(?:&nbsp;|\s)+)\d+\.\d+\.\d+",
+        r"(whoosh4(?:&nbsp;|\s)+)\d+\.\d+\.\d+",
         r"\g<1>%s" % new,
         MAINTAINED_HTML,
     )
@@ -118,12 +118,12 @@ def check(expected: str | None = None) -> int:
         problems.append("index.html softwareVersion=%s != %s" % (m.group(1), expected))
 
     mnt = _read(MAINTAINED_HTML)
-    m = re.search(r"whoosh3(?:&nbsp;|\s)+(\d+\.\d+\.\d+)", mnt)
+    m = re.search(r"whoosh4(?:&nbsp;|\s)+(\d+\.\d+\.\d+)", mnt)
     if not m:
-        problems.append("is-whoosh-still-maintained.html: no whoosh3 release named")
+        problems.append("is-whoosh-still-maintained.html: no whoosh4 release named")
     elif m.group(1) != expected:
         problems.append(
-            "is-whoosh-still-maintained.html whoosh3 %s != %s" % (m.group(1), expected)
+            "is-whoosh-still-maintained.html whoosh4 %s != %s" % (m.group(1), expected)
         )
 
     if expected != pkg:

@@ -8,7 +8,7 @@ PEP 703) the GIL is gone, so this same pure-Python work can finally scale
 across real cores -- no C extension required.
 
 This example is the *blessed pattern* referenced by the concurrency guide
-(https://priya-sundaram-dev.github.io/whoosh/docs/threads.html). It follows the
+(https://hisie.github.io/whoosh/docs/threads.html). It follows the
 per-object concurrency contract exactly:
 
   * A built ``Schema`` is immutable and safe to share across threads.

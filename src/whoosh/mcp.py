@@ -7,11 +7,11 @@ as a plain directory of files, it makes an excellent *local, no-server,
 no-native-dependency* search backend for an agent's ``search`` and ``fetch``
 tools.
 
-This module ships with the ``whoosh3`` package and backs the ``whoosh-mcp``
+This module ships with the ``whoosh4`` package and backs the ``whoosh-mcp``
 console script. Install the optional MCP dependency and run it against a folder
 of your own documents::
 
-    pip install "whoosh3[mcp]"
+    pip install "whoosh4[mcp]"
     whoosh-mcp ~/notes            # stdio transport, ready for an MCP client
 
 With no path it serves a few built-in sample documents so you can try it
@@ -203,11 +203,11 @@ def _load_mcp_server_class() -> type:
     works no matter which one the user has installed:
 
     * **official MCP Python SDK 2.x** -- ``mcp.server.MCPServer`` (the class
-      formerly known as ``FastMCP``; ``pip install "whoosh3[mcp]"``);
+      formerly known as ``FastMCP``; ``pip install "whoosh4[mcp]"``);
     * **official MCP Python SDK 1.x** -- ``mcp.server.fastmcp.FastMCP`` (the
       pre-rename name; same ``@server.tool()`` / ``server.run()`` API); and
     * **standalone FastMCP 2.x** -- ``fastmcp.FastMCP``
-      (``pip install "whoosh3[fastmcp]"``), the independently maintained package.
+      (``pip install "whoosh4[fastmcp]"``), the independently maintained package.
 
     Thanks to @mayuriphad (#112) for identifying the 1.x -> 2.x rename.
     """
@@ -231,8 +231,8 @@ def _load_mcp_server_class() -> type:
     except ModuleNotFoundError as exc:  # pragma: no cover - depends on optional dep
         raise ModuleNotFoundError(
             "The MCP server requires an MCP SDK. Install one of:\n"
-            '  pip install "whoosh3[mcp]"       # official modelcontextprotocol SDK\n'
-            '  pip install "whoosh3[fastmcp]"   # standalone FastMCP 2.x'
+            '  pip install "whoosh4[mcp]"       # official modelcontextprotocol SDK\n'
+            '  pip install "whoosh4[fastmcp]"   # standalone FastMCP 2.x'
         ) from exc
 
 
@@ -240,8 +240,8 @@ def build_mcp_server(core: SearchCore | None = None) -> MCPServer:
     """Wrap a :class:`SearchCore` in an MCP server exposing ``search`` + ``fetch``.
 
     Requires an MCP SDK -- either the official ``mcp`` package
-    (``pip install "whoosh3[mcp]"``, SDK 1.x or 2.x) or the standalone
-    ``fastmcp`` 2.x package (``pip install "whoosh3[fastmcp]"``); see
+    (``pip install "whoosh4[mcp]"``, SDK 1.x or 2.x) or the standalone
+    ``fastmcp`` 2.x package (``pip install "whoosh4[fastmcp]"``); see
     :func:`_load_mcp_server_class`. If ``core`` is ``None``, a corpus directory
     named in ``WHOOSH_MCP_CORPUS`` is indexed, otherwise the built-in sample
     documents are used.

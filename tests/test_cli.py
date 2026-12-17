@@ -663,11 +663,11 @@ def test_help_shows_project_url(capsys):
     with pytest.raises(SystemExit):
         run(["--help"])
     help_out = capsys.readouterr().out
-    assert "github.com/priya-sundaram-dev/whoosh" in help_out
+    assert "github.com/hisie/whoosh" in help_out
     with pytest.raises(SystemExit):
         run(["--version"])
     ver_out = capsys.readouterr().out
-    assert "github.com/priya-sundaram-dev/whoosh" in ver_out
+    assert "github.com/hisie/whoosh" in ver_out
 
 
 def test_index_exclude(tmp_path, capsys):

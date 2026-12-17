@@ -4,7 +4,7 @@ Runnable demo: use Whoosh as a LangChain retriever (lexical / BM25).
 The integration itself is shipped as a first-class module,
 :mod:`whoosh.langchain`, so you don't need this file to use it -- just::
 
-    pip install "whoosh3[langchain]"
+    pip install "whoosh4[langchain]"
 
     from whoosh.langchain import WhooshSearch, make_whoosh_retriever
 

@@ -38,10 +38,10 @@ def test_index_jsonld_software_version_matches_package():
 
 def test_maintained_page_latest_release_matches_package():
     html = _read("is-whoosh-still-maintained.html")
-    # e.g. "the latest is <strong>whoosh3&nbsp;3.24.0</strong>"
-    m = re.search(r"whoosh3(?:&nbsp;|\s)+(\d+\.\d+\.\d+)", html)
-    assert m, "is-whoosh-still-maintained.html no longer names a whoosh3 release"
+    # e.g. "the latest is <strong>whoosh4&nbsp;3.24.0</strong>"
+    m = re.search(r"whoosh4(?:&nbsp;|\s)+(\d+\.\d+\.\d+)", html)
+    assert m, "is-whoosh-still-maintained.html no longer names a whoosh4 release"
     assert m.group(1) == VERSION, (
-        "is-whoosh-still-maintained.html advertises whoosh3 %r but package "
+        "is-whoosh-still-maintained.html advertises whoosh4 %r but package "
         "version is %r; update the page when cutting a release." % (m.group(1), VERSION)
     )

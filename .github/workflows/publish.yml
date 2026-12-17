@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/whoosh3
+      url: https://pypi.org/p/whoosh4
     # Trusted Publishing (OIDC): mint a short-lived token per run instead of a
     # long-lived PyPI API secret, and let the action attach PEP 740 build
     # attestations so anyone can verify the artifacts came from this workflow.

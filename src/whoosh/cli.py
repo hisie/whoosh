@@ -1,7 +1,7 @@
 """Command-line full-text search for a folder of files, powered by Whoosh.
 
 This module backs the ``whoosh`` console script that ships with the
-``whoosh3`` package. It lets you index a directory of text/markdown/source
+``whoosh4`` package. It lets you index a directory of text/markdown/source
 files and search it from your terminal -- no server, no external service,
 pure Python::
 
@@ -647,14 +647,14 @@ def build_parser() -> argparse.ArgumentParser:
         description="Full-text search a folder of files, powered by Whoosh "
         "(pure-Python, no server).",
         epilog="Docs, examples, and source: "
-        "https://github.com/priya-sundaram-dev/whoosh",
+        "https://github.com/hisie/whoosh",
     )
     p.add_argument(
         "-V",
         "--version",
         action="version",
         version=f"%(prog)s {__version_str__} "
-        "(https://github.com/priya-sundaram-dev/whoosh)",
+        "(https://github.com/hisie/whoosh)",
     )
     sub = p.add_subparsers(dest="command", required=True)
 

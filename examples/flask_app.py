@@ -17,7 +17,7 @@ compare the two frameworks side by side.
 
 Run it
 -------
-    pip install "whoosh3" flask
+    pip install "whoosh4" flask
     flask --app flask_app run --debug
 
 Then, in another terminal::
@@ -40,7 +40,7 @@ example serialises writes behind a lock and opens a fresh ``searcher()`` per
 request. For write-heavy apps, funnel writes through a single background
 thread or use :class:`whoosh.writing.AsyncWriter`.
 
-Whoosh is BSD-licensed. This example targets whoosh3 >= 3.1.0.
+Whoosh is BSD-licensed. This example targets whoosh3 >= 3.1.0 or whoosh4.
 """
 
 from __future__ import annotations

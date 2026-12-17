@@ -1,7 +1,7 @@
 """Downstream-compatibility smoke tests.
 
 These tests protect the public API surface that real, widely-used downstream
-projects rely on, so that a `pip install whoosh3` stays a genuine drop-in
+projects rely on, so that a `pip install whoosh4` stays a genuine drop-in
 replacement for the older ``Whoosh`` / ``Whoosh-Reloaded`` distributions.
 
 The surface exercised here mirrors how `paperless-ngx

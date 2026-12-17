@@ -5,7 +5,7 @@ Index a folder of text/markdown/source files and search it from your
 terminal -- no server, no external service, pure Python.
 
 Since Whoosh 3.3.0 this ships as a real console script, so after
-``pip install whoosh3`` you can just run::
+``pip install whoosh4`` you can just run::
 
     whoosh index ~/notes
     whoosh search "full text search" ~/notes

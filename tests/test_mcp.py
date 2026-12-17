@@ -100,7 +100,7 @@ def _block_mcp_sdks(monkeypatch):
 
 def test_build_mcp_server_without_sdk_raises_helpful_error(monkeypatch):
     _block_mcp_sdks(monkeypatch)
-    with pytest.raises(ModuleNotFoundError, match=r"whoosh3\[mcp\]"):
+    with pytest.raises(ModuleNotFoundError, match=r"whoosh4\[mcp\]"):
         build_mcp_server(SearchCore.build())
 
 
@@ -135,7 +135,7 @@ def test_main_without_sdk_prints_clean_message_and_exits_1(monkeypatch, capsys):
     assert rc == 1
     err = capsys.readouterr().err
     assert err.strip().startswith("whoosh-mcp:")
-    assert 'pip install "whoosh3[mcp]"' in err
+    assert 'pip install "whoosh4[mcp]"' in err
     assert "Traceback" not in err
 
 

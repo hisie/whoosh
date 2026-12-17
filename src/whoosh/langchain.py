@@ -29,7 +29,7 @@ Design notes
 * The LangChain adapter is intentionally thin and is built lazily by
   :func:`make_whoosh_retriever`, so importing this module never requires
   ``langchain-core``. Install the optional dependency with
-  ``pip install "whoosh3[langchain]"`` (or ``pip install langchain-core``).
+  ``pip install "whoosh4[langchain]"`` (or ``pip install langchain-core``).
 * For true *hybrid* search, drop this retriever and your vector retriever into
   LangChain's ``EnsembleRetriever``; it does Reciprocal Rank Fusion for you.
 """
@@ -60,7 +60,7 @@ def make_whoosh_retriever(core: WhooshSearch, k: int = 4):
     except ImportError as exc:  # pragma: no cover - exercised only without the dep
         raise ImportError(
             "make_whoosh_retriever needs langchain-core. "
-            'Install it with:  pip install "whoosh3[langchain]"'
+            'Install it with:  pip install "whoosh4[langchain]"'
         ) from exc
 
     class WhooshRetriever(BaseRetriever):

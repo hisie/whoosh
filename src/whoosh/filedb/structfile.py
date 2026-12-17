@@ -395,7 +395,7 @@ class BufferFile(StructFile):
         :class:`whoosh.filedb.compound.CompoundStorage`), explicitly releasing
         the memoryview here is what allows the parent mmap to be closed cleanly
         instead of raising ``BufferError`` and leaking a file descriptor. See
-        https://github.com/priya-sundaram-dev/whoosh — "too many open files"
+        https://github.com/hisie/whoosh — "too many open files"
         under heavy indexing.
         """
         if self.is_closed:

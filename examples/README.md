@@ -6,11 +6,11 @@ runs, prints its output, and cleans up after itself — so you can read one,
 run it, and adapt it.
 
 ```bash
-pip install whoosh3
+pip install whoosh4
 python examples/quickstart.py
 ```
 
-Most scripts only need `whoosh3` itself. The few that integrate with a web
+Most scripts only need `whoosh4` itself. The few that integrate with a web
 framework or an AI library say so below and carry their own `pip install`
 line in the module docstring.
 
@@ -64,9 +64,9 @@ line in the module docstring.
 | Example | What it shows | Extra install |
 | --- | --- | --- |
 | [`rag_retriever.py`](rag_retriever.py) | Whoosh as a BM25 retriever for RAG, plus hybrid (lexical + dense) search. | — |
-| [`langchain_retriever.py`](langchain_retriever.py) | Use Whoosh as a LangChain retriever. | `whoosh3[langchain]` |
-| [`llamaindex_retriever.py`](llamaindex_retriever.py) | Use Whoosh as a LlamaIndex retriever. | `whoosh3[llamaindex]` |
-| [`mcp_server.py`](mcp_server.py) | Expose a Whoosh index to LLM agents as an MCP server. | `whoosh3[mcp]` |
+| [`langchain_retriever.py`](langchain_retriever.py) | Use Whoosh as a LangChain retriever. | `whoosh4[langchain]` |
+| [`llamaindex_retriever.py`](llamaindex_retriever.py) | Use Whoosh as a LlamaIndex retriever. | `whoosh4[llamaindex]` |
+| [`mcp_server.py`](mcp_server.py) | Expose a Whoosh index to LLM agents as an MCP server. | `whoosh4[mcp]` |
 
 ---
 

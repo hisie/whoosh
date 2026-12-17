@@ -1,7 +1,7 @@
 """Expose a Whoosh full-text index to LLM agents as an MCP server.
 
 This example is a thin wrapper around :mod:`whoosh.mcp`, which ships as part of
-the ``whoosh3`` package. The Model Context Protocol (MCP) lets AI agents
+the ``whoosh4`` package. The Model Context Protocol (MCP) lets AI agents
 (Claude Desktop, IDE assistants, custom agent loops) call tools over a standard
 protocol. Because Whoosh is pure Python and embeds a real BM25F index as a plain
 directory of files, it makes an excellent *local, no-server, no-native-deps*
@@ -10,7 +10,7 @@ search backend for an agent's "search" and "fetch" tools.
 The packaged version installs a ``whoosh-mcp`` console script, so the usual way
 to run it is simply::
 
-    pip install "whoosh3[mcp]"
+    pip install "whoosh4[mcp]"
     whoosh-mcp ~/notes            # stdio transport, ready for an agent
 
 This file keeps a runnable copy you can read and adapt. It builds a tiny index
@@ -21,7 +21,7 @@ and serves two tools that follow the common connector convention::
 
 Run it directly::
 
-    pip install whoosh3 mcp
+    pip install whoosh4 mcp
     python examples/mcp_server.py            # built-in sample documents
 
 Serve your *own* files instead by pointing it at a directory of ``.md`` /

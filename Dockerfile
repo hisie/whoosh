@@ -12,7 +12,7 @@ FROM python:3.12-slim
 # Metadata so registries can attribute the image.
 LABEL org.opencontainers.image.title="whoosh-mcp" \
       org.opencontainers.image.description="Pure-Python full-text (BM25F) search over the Model Context Protocol." \
-      org.opencontainers.image.source="https://github.com/priya-sundaram-dev/whoosh" \
+      org.opencontainers.image.source="https://github.com/hisie/whoosh" \
       org.opencontainers.image.licenses="BSD-2-Clause"
 
 WORKDIR /app

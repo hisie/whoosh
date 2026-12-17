@@ -18,7 +18,7 @@ race other engines (for that see [`../examples/benchmark_vs_sqlite.py`](../examp
 Record a baseline on a clean checkout of the previous release:
 
 ```bash
-pip install -e .            # or: pip install whoosh3==<previous>
+pip install -e .            # or: pip install whoosh4==<previous>
 python benchmark/regression.py --json baseline.json
 ```
 
