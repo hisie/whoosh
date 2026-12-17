@@ -6,6 +6,19 @@ All notable changes to this project are documented here. This project follows
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-17
+
+### Changed
+- The project is now **whoosh4**, a fork of [whoosh3](https://github.com/priya-sundaram-dev/whoosh) 3.54.0, maintained by
+  Diego Cebrian. The import package is still `whoosh`; uninstall `whoosh3` before
+  installing `whoosh4`. The entries below are the history of whoosh3 and its
+  predecessors.
+
+### Removed
+- The `langchain-whoosh` and `llama-index-retrievers-whoosh` packages are not part
+  of this fork. Their published releases require `whoosh3`, so do not install them
+  with `whoosh4`; use the built-in retrievers instead (see `MIGRATING.md`).
+
 ## [3.54.0] - 2026-09-21
 
 ### Added

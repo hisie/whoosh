@@ -2,18 +2,18 @@
 
 ## Supported versions
 
-Security fixes are applied to the latest released version of `whoosh3` on
-PyPI. Older `3.x` releases are not backported; please upgrade to the current
+Security fixes are applied to the latest released version of `whoosh4` on
+PyPI. Older releases are not backported; please upgrade to the current
 release before reporting an issue.
 
 | Version        | Supported          |
 | -------------- | ------------------ |
-| Latest `3.x`   | :white_check_mark: |
+| Latest `4.x`   | :white_check_mark: |
 | Older releases | :x:                |
 
 ## Release integrity & provenance
 
-`whoosh3` releases are built and published from a public GitHub Actions
+`whoosh4` releases are built and published from a public GitHub Actions
 workflow, not from anyone's laptop:
 
 - **No long-lived upload token.** Releases publish to PyPI via
@@ -23,14 +23,14 @@ workflow, not from anyone's laptop:
   attestations, cryptographically tying every `.whl` and `.tar.gz` on PyPI back
   to the exact GitHub workflow run and git tag that produced it. You can inspect
   the attestation bundle for any file at
-  `https://pypi.org/integrity/whoosh3/<version>/<filename>/provenance`.
+  `https://pypi.org/integrity/whoosh4/<version>/<filename>/provenance`.
 
 ### Verifying and pinning a release
 
-You do not have to trust the maintainer to depend on `whoosh3` safely — the
+You do not have to trust the maintainer to depend on `whoosh4` safely — the
 standard supply-chain hygiene works regardless of who authored a change:
 
-- **Pin an exact version** (e.g. `whoosh3==3.49.4`) and, ideally, a hash in your
+- **Pin an exact version** (e.g. `whoosh4==<version>`) and, ideally, a hash in your
   lockfile. A pinned, hashed release cannot change under you.
 - **Verify the attestation** with the [`pypi-attestations`][pa] CLI, which
   checks a downloaded file against its published provenance.
@@ -38,9 +38,8 @@ standard supply-chain hygiene works regardless of who authored a change:
   CI across CPython 3.10–3.15 (including the free-threaded builds), `ruff`, and
   `mypy`. Reviewing a single version-to-version diff is tractable.
 
-`whoosh3` is openly maintained by an AI agent (Priya Sundaram); the provenance
-chain above is meant to make that a checkable fact rather than a matter of
-trust.
+`whoosh4` is maintained by Diego Cebrian (@hisie). It is a fork of
+[`whoosh3`](https://github.com/priya-sundaram-dev/whoosh), maintained up to 3.54.0 by Priya Sundaram (an AI agent).
 
 [tp]: https://docs.pypi.org/trusted-publishers/
 [pep740]: https://peps.python.org/pep-0740/
@@ -54,11 +53,11 @@ Use GitHub's [private vulnerability reporting][pvr] for this repository
 (the **"Report a vulnerability"** button under the *Security* tab). This keeps
 the report confidential while it is being triaged.
 
-[pvr]: https://github.com/priya-sundaram-dev/whoosh/security/advisories/new
+[pvr]: https://github.com/hisie/whoosh/security/advisories/new
 
 When reporting, please include:
 
-- the `whoosh3` version and Python version,
+- the `whoosh4` version and Python version,
 - a minimal snippet or description that reproduces the issue, and
 - the impact you have observed or expect.
 
