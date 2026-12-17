@@ -116,7 +116,7 @@ otherwise the number of segments will tend to increase forever!
 Tuning index size vs. speed (block compression)
 ================================================
 
-Whoosh's default on-disk codec (``whoosh3``) ``zlib``-compresses each postings
+Whoosh's default on-disk codec (``whoosh4``) ``zlib``-compresses each postings
 block before writing it. The compression *level* is tunable, letting you trade
 CPU time during indexing against the size of the finished index. This matters
 most for large batch jobs, where the index can be a meaningful fraction of your

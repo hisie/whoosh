@@ -9,23 +9,29 @@ compiler, no server, and no native dependencies**. If you can open a file, you
 can build an index.
 
 **Try it live in your browser** — no install needed — at the
-`interactive demo <https://priya-sundaram-dev.github.io/whoosh/>`_. It runs the
+`interactive demo <https://hisie.github.io/whoosh/>`_. It runs the
 real library compiled to WebAssembly (via Pyodide) and answers your queries with
 BM25 ranking and highlighting, entirely client-side.
 
 New here? Start with the :doc:`quickstart`.
 
+.. note::
+
+   **whoosh4** is a fork of `whoosh3 <https://github.com/priya-sundaram-dev/whoosh>`__ (releases up to 3.54.0),
+   maintained by Diego Cebrian. You still ``import whoosh``; uninstall
+   ``whoosh3`` first.
+
 .. admonition:: Project status (2026): actively maintained again
 
     This fork continues Whoosh — originally created by
     `Matt Chaput <mailto:matt@whoosh.ca>`_ — after two rounds of abandonment,
-    now running on Python 3.10–3.14. Install it as ``pip install whoosh3``.
+    now running on Python 3.10–3.14. Install it as ``pip install whoosh4``.
     You can report bugs and request features on the
-    `issue tracker <https://github.com/priya-sundaram-dev/whoosh/issues>`_ and
+    `issue tracker <https://github.com/hisie/whoosh/issues>`_ and
     ask questions in
-    `Discussions <https://github.com/priya-sundaram-dev/whoosh/discussions>`_.
+    `Discussions <https://github.com/hisie/whoosh/discussions>`_.
     If Whoosh is useful to you, a ⭐ on
-    `GitHub <https://github.com/priya-sundaram-dev/whoosh>`_ helps other people
+    `GitHub <https://github.com/hisie/whoosh>`_ helps other people
     find a search library that's alive again.
 
 

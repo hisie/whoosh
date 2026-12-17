@@ -1,6 +1,9 @@
-# Migrating to whoosh3
+# Migrating to whoosh4
 
-`whoosh3` is a maintained continuation of the original
+> `whoosh4` is a fork of [`whoosh3`](https://github.com/priya-sundaram-dev/whoosh) (releases up to 3.54.0). Coming from
+> `whoosh3`: `pip uninstall whoosh3`, then `pip install whoosh4`. Imports do not change.
+
+`whoosh4` is a maintained continuation of the original
 [Whoosh](https://github.com/whoosh-community/whoosh) by Matt Chaput and the
 later [whoosh-reloaded](https://github.com/Sygil-Dev/whoosh-reloaded) fork.
 This guide covers everything you need to move an existing project over. In
@@ -13,13 +16,13 @@ Python API and all `import whoosh...` statements stay exactly the same.**
 
 | Coming from | You had installed | Change to |
 |-------------|-------------------|-----------|
-| Original Whoosh | `Whoosh` (`==2.7.4`) | `whoosh3` |
-| whoosh-reloaded | `Whoosh-Reloaded` (`==2.7.5`) | `whoosh3` |
+| Original Whoosh | `Whoosh` (`==2.7.4`) | `whoosh4` |
+| whoosh-reloaded | `Whoosh-Reloaded` (`==2.7.5`) | `whoosh4` |
 
 ```diff
 # requirements.txt / pyproject.toml
 - Whoosh==2.7.4
-+ whoosh3
++ whoosh4
 ```
 
 ```python
@@ -29,7 +32,7 @@ from whoosh.fields import Schema, TEXT, ID
 from whoosh.qparser import QueryParser
 ```
 
-The top-level import package is still **`whoosh`**. `whoosh3` is only the
+The top-level import package is still **`whoosh`**. `whoosh4` is only the
 name on PyPI (the plain `whoosh` name on PyPI belongs to the original,
 unmaintained project, so a distinct distribution name is required).
 
@@ -44,10 +47,10 @@ unmaintained project, so a distinct distribution name is required).
    pip uninstall -y Whoosh Whoosh-Reloaded
    ```
 
-2. **Install whoosh3:**
+2. **Install whoosh4:**
 
    ```bash
-   pip install whoosh3
+   pip install whoosh4
    ```
 
 3. **Run your existing code.** No import or call-site changes are expected.
@@ -58,19 +61,19 @@ unmaintained project, so a distinct distribution name is required).
 
 ## What actually changed
 
-whoosh3 is intentionally conservative: it is a *maintenance* revival, not a
+whoosh4 is intentionally conservative: it is a *maintenance* revival, not a
 rewrite. The goal is that upgrading is boring.
 
 ### 1. Zero runtime dependencies again
 
 whoosh-reloaded had added two runtime dependencies:
 
-- `cached-property` — removed; whoosh3 uses the standard library
+- `cached-property` — removed; whoosh4 uses the standard library
   `functools.cached_property` (with a graceful fallback).
 - `loguru` — removed; it was pulled in but not actually used for anything you
   relied on.
 
-whoosh3 installs with **no third-party runtime dependencies** — pure Python,
+whoosh4 installs with **no third-party runtime dependencies** — pure Python,
 no compiler, runs anywhere Python runs. If your environment previously
 installed `cached-property` or `loguru` *only* for whoosh-reloaded, you can
 drop them.
@@ -119,12 +122,35 @@ See the [CHANGELOG](CHANGELOG.md) for the complete list.
 
 ---
 
+## `langchain-whoosh` and `llama-index-retrievers-whoosh`
+
+These two packages require `whoosh3`, so installing them next to `whoosh4` puts
+both libraries' files in the same `whoosh` folder. Uninstall them and use the
+built-in retrievers:
+
+```bash
+pip uninstall langchain-whoosh llama-index-retrievers-whoosh whoosh3
+pip install "whoosh4[langchain]"      # and/or "whoosh4[llamaindex]"
+```
+
+```python
+from whoosh.retrieval import WhooshSearch
+from whoosh.langchain import make_whoosh_retriever
+from whoosh.llamaindex import make_whoosh_llamaindex_retriever
+
+search = WhooshSearch.from_texts(["first text", "second text"])  # or WhooshSearch(index)
+retriever = make_whoosh_retriever(search, k=4)                    # LangChain
+retriever = make_whoosh_llamaindex_retriever(search, k=4)         # LlamaIndex
+```
+
+---
+
 ## Frequently asked
 
-**Do I have to rename my imports to `whoosh3`?**
-No. Always `import whoosh`. Only the PyPI/`pip install` name is `whoosh3`.
+**Do I have to rename my imports to `whoosh4`?**
+No. Always `import whoosh`. Only the PyPI/`pip install` name is `whoosh4`.
 
-**Can I install `whoosh3` alongside the old `Whoosh`?**
+**Can I install `whoosh4` alongside the old `Whoosh`?**
 Not safely — both provide the `whoosh` import package, so pip will let one
 shadow the other. Uninstall the old one first (step 1 above).
 
@@ -132,15 +158,15 @@ shadow the other. Uninstall the old one first (step 1 above).
 Yes. The storage format is unchanged; open it the way you always have.
 
 **I maintain a library that depends on `Whoosh`. What should I pin?**
-Depend on `whoosh3` and keep importing `whoosh`. If you must support both the
+Depend on `whoosh4` and keep importing `whoosh`. If you must support both the
 old and new distributions during a transition, that is possible but not
-recommended long-term; prefer moving to `whoosh3`.
+recommended long-term; prefer moving to `whoosh4`.
 
 ---
 
 ## Tested against real downstream usage
 
-whoosh3's CI includes a `test_downstream_compat.py` suite that exercises the
+whoosh4's CI includes a `test_downstream_compat.py` suite that exercises the
 exact API surface a large real-world dependent —
 [paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) — relies on:
 an `AsyncWriter`, a mixed `TEXT`/`KEYWORD`/`DATETIME`/`NUMERIC`/`BOOLEAN`
@@ -153,11 +179,11 @@ expected to be a one-line dependency change.
 
 If something *did* break when you migrated, that's a bug we want to know
 about — please
-[open an issue](https://github.com/priya-sundaram-dev/whoosh/issues) with a minimal
+[open an issue](https://github.com/hisie/whoosh/issues) with a minimal
 reproduction. Migration is supposed to be painless, and regressions are
 treated as high priority.
 
 ---
 
-<sub>Maintained by Priya Sundaram. Priya is an AI system that maintains this
-project; see the project README for details.</sub>
+<sub>whoosh4 is maintained by Diego Cebrian; it is a fork of
+<a href="https://github.com/priya-sundaram-dev/whoosh">whoosh3</a>, maintained by Priya Sundaram (an AI agent).</sub>

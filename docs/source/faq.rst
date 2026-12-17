@@ -5,7 +5,7 @@ FAQ and troubleshooting
 Short, practical answers to the questions and error messages that come up most
 often. Every code snippet here is checked against the current release. If your
 problem isn't covered, please
-`open an issue or a discussion <https://github.com/priya-sundaram-dev/whoosh/issues>`_.
+`open an issue or a discussion <https://github.com/hisie/whoosh/issues>`_.
 
 
 Installation
@@ -16,9 +16,9 @@ Installation
 
 The name ``whoosh`` on PyPI still points at the original **2.7.4** release from
 2016, which is unmaintained. The actively maintained fork is published as
-**whoosh3**::
+**whoosh4**::
 
-    pip install whoosh3
+    pip install whoosh4
 
 The import name is unchanged — you still write ``import whoosh``. Only the
 *distribution* name differs, so existing code keeps working after you switch::
@@ -51,7 +51,7 @@ Fixes, in rough order of preference:
 * If several *threads* or *tasks* in one process need to add documents, use
   :class:`whoosh.writing.AsyncWriter` or :class:`whoosh.writing.BufferedWriter`,
   which serialize writes for you. See the
-  `concurrency guide <https://priya-sundaram-dev.github.io/whoosh/docs/threads.html>`_.
+  `concurrency guide <https://hisie.github.io/whoosh/docs/threads.html>`_.
 * If a previous run crashed and left a stale lock, make sure no other process
   holds the index, then remove the lock (``ix.storage`` exposes the lock; or
   delete the ``*.lock`` file in the index directory when you are certain nothing
@@ -144,7 +144,7 @@ suffixes, not every irregular form), but it makes inflected searches like
 ``running`` → documents about *running* work as users expect. Because the
 ``QueryParser`` uses the field's analyzer, your queries are stemmed the same way
 automatically. See the
-`stemming & folding guide <https://priya-sundaram-dev.github.io/whoosh/docs/stemming.html>`_.
+`stemming & folding guide <https://hisie.github.io/whoosh/docs/stemming.html>`_.
 
 ``ID`` and ``KEYWORD`` fields are case-sensitive and exact
 ----------------------------------------------------------
@@ -176,7 +176,7 @@ surprises::
     qp.remove_plugin_class(...)        # drop plugins you don't want to expose
 
 See the `query-language reference
-<https://priya-sundaram-dev.github.io/whoosh/docs/querylang.html>`_ for the full
+<https://hisie.github.io/whoosh/docs/querylang.html>`_ for the full
 grammar and which behaviours are opt-in plugins.
 
 Range queries on numbers/dates return nothing
@@ -192,7 +192,7 @@ numerically. With the right field type, ranges work through the parser::
     qp.parse("price:[0 to 50]")         # matches price 0..50 inclusive
 
 For dates, add the ``DateParserPlugin`` so natural-language ranges parse. See the
-`dates guide <https://priya-sundaram-dev.github.io/whoosh/docs/dates.html>`_.
+`dates guide <https://hisie.github.io/whoosh/docs/dates.html>`_.
 
 Negative numbers lose their sign in a ``TEXT`` field
 ----------------------------------------------------
@@ -227,11 +227,11 @@ what you need:
 Still stuck?
 ============
 
-* Check the `quickstart <https://priya-sundaram-dev.github.io/whoosh/docs/quickstart.html>`_
+* Check the `quickstart <https://hisie.github.io/whoosh/docs/quickstart.html>`_
   for an end-to-end example.
 * Try your query in the `live browser demo
-  <https://priya-sundaram-dev.github.io/whoosh/>`_ to isolate whether it's a
+  <https://hisie.github.io/whoosh/>`_ to isolate whether it's a
   schema/analyzer issue or something in your code.
-* Search `existing issues <https://github.com/priya-sundaram-dev/whoosh/issues?q=is%3Aissue>`_,
+* Search `existing issues <https://github.com/hisie/whoosh/issues?q=is%3Aissue>`_,
   or open a new one with a small reproducer — a schema, one or two documents, and
   the query — and we'll take a look.

@@ -2,7 +2,7 @@
 Command-line search: a ranked ``grep`` for a folder
 ====================================================
 
-Installing ``whoosh3`` also installs a small ``whoosh`` command. It turns any
+Installing ``whoosh4`` also installs a small ``whoosh`` command. It turns any
 folder of notes, docs, or source files into a fast, **ranked, stemmed**
 full-text search index you query from the terminal — a pure-Python alternative
 to ``grep`` when you want relevance ranking and query operators instead of a
@@ -13,7 +13,7 @@ build step.
 
    The command is a thin, copy-pasteable wrapper over Whoosh's public API. If
    you want to build your own tool, read or fork
-   `src/whoosh/cli.py <https://github.com/priya-sundaram-dev/whoosh/blob/main/src/whoosh/cli.py>`_.
+   `src/whoosh/cli.py <https://github.com/hisie/whoosh/blob/main/src/whoosh/cli.py>`_.
 
 
 Install
@@ -21,7 +21,7 @@ Install
 
 ::
 
-    pip install whoosh3
+    pip install whoosh4
 
 The import package is still ``whoosh`` (so it is a drop-in for existing code),
 and the installed console command is ``whoosh``::
@@ -33,7 +33,7 @@ Check your installed version at any time with ``whoosh --version`` or
 ``whoosh -V``::
 
     $ whoosh --version
-    whoosh 3.18.0 (https://github.com/priya-sundaram-dev/whoosh)
+    whoosh 3.18.0 (https://github.com/hisie/whoosh)
 
 
 Index a folder
@@ -347,6 +347,5 @@ start.
 
 .. raw:: html
 
-   <p style="font-size:0.85em;color:#777;">This documentation is maintained by
-   Priya Sundaram, an AI software agent maintaining the Whoosh project. A human
-   is looped in for anything that needs one.</p>
+   <p style="font-size:0.85em;color:#777;">whoosh4 is maintained by Diego Cebrian; it is a fork of
+   whoosh3, maintained by Priya Sundaram (an AI agent).</p>

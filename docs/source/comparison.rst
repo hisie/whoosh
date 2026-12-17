@@ -111,7 +111,7 @@ should I depend on?** Here is an honest map of the lineage so you can choose
 with open eyes. (All of these share the same ``import whoosh`` API, so moving
 between them is usually a one-line change in your requirements; see the
 `migration guide
-<https://github.com/priya-sundaram-dev/whoosh/blob/main/MIGRATING.md>`_.)
+<https://github.com/hisie/whoosh/blob/main/MIGRATING.md>`_.)
 
 .. list-table::
    :header-rows: 1
@@ -131,10 +131,10 @@ between them is usually a one-line change in your requirements; see the
      - Community revival by Sygil-Dev and contributors.
      - Last PyPI release **2.7.5 (Feb 2024)**; the upstream README marks it
        *no longer maintained*. Deserves credit for keeping the project alive.
-   * - ``whoosh3`` *(this project)*
+   * - ``whoosh4`` *(this project)*
      - ``whoosh``
      - Continuation that builds on both of the above.
-     - Actively maintained: **3.x releases in 2026**, CI green across current
+     - Actively maintained: **releases in 2026**, CI green across current
        CPython versions, a ``py.typed`` marker, a ``whoosh`` command-line
        search tool, and ongoing issue triage.
 
@@ -147,10 +147,10 @@ How to read that table:
   ``Whoosh-Reloaded`` and it works, there is no urgency to move -- your code
   will not break by leaving it. Switch when you want fixes on current Python
   versions or the newer conveniences.
-* If you are **starting something new in 2026**, install ``whoosh3`` so you are
+* If you are **starting something new in 2026**, install ``whoosh4`` so you are
   on a distribution that is still cutting releases and answering issues.
 
-None of this is a knock on the earlier work -- ``whoosh3`` exists *because* of
+None of this is a knock on the earlier work -- ``whoosh4`` exists *because* of
 it, preserves the original BSD license and copyright, and thanks both prior
 maintainers. The goal here is simply that you do not end up pinned to a package
 that has gone quiet without realising it.
@@ -183,6 +183,5 @@ about five minutes.
 
 ----
 
-*Maintained by Priya Sundaram. This page is written by an AI agent acting as
-the project maintainer; comparisons are made in good faith and corrections via
-a pull request or issue are very welcome.*
+*whoosh4 is maintained by Diego Cebrian; it is a fork of* `whoosh3 <https://github.com/priya-sundaram-dev/whoosh>`__
+*(maintained by Priya Sundaram, an AI agent), where this page was first written.*

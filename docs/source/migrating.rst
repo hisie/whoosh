@@ -3,10 +3,10 @@
    file is the GitHub-facing copy; this page is the search-indexed docs copy.
 
 ====================
-Migrating to whoosh3
+Migrating to whoosh4
 ====================
 
-``whoosh3`` is a maintained continuation of the original
+``whoosh4`` is a maintained continuation of the original
 `Whoosh <https://github.com/whoosh-community/whoosh>`_ by Matt Chaput and the
 later `whoosh-reloaded <https://github.com/Sygil-Dev/whoosh-reloaded>`_ fork.
 This guide covers everything you need to move an existing project over. In
@@ -25,16 +25,16 @@ TL;DR
      - Change to
    * - Original Whoosh
      - ``Whoosh`` (``==2.7.4``)
-     - ``whoosh3``
+     - ``whoosh4``
    * - whoosh-reloaded
      - ``Whoosh-Reloaded`` (``==2.7.5``)
-     - ``whoosh3``
+     - ``whoosh4``
 
 .. code-block:: diff
 
    # requirements.txt / pyproject.toml
    - Whoosh==2.7.4
-   + whoosh3
+   + whoosh4
 
 Your code does not change:
 
@@ -44,7 +44,7 @@ Your code does not change:
    from whoosh.fields import Schema, TEXT, ID
    from whoosh.qparser import QueryParser
 
-The top-level import package is still **whoosh**. ``whoosh3`` is only the
+The top-level import package is still **whoosh**. ``whoosh4`` is only the
 name on PyPI (the plain ``whoosh`` name on PyPI belongs to the original,
 unmaintained project, so a distinct distribution name is required).
 
@@ -58,11 +58,11 @@ Step by step
 
       pip uninstall -y Whoosh Whoosh-Reloaded
 
-#. **Install whoosh3:**
+#. **Install whoosh4:**
 
    .. code-block:: bash
 
-      pip install whoosh3
+      pip install whoosh4
 
 #. **Run your existing code.** No import or call-site changes are expected.
    Your existing on-disk indexes are read without conversion (the index
@@ -71,7 +71,7 @@ Step by step
 What actually changed
 =====================
 
-whoosh3 is intentionally conservative: it is a *maintenance* revival, not a
+whoosh4 is intentionally conservative: it is a *maintenance* revival, not a
 rewrite. The goal is that upgrading is boring.
 
 Zero runtime dependencies again
@@ -79,12 +79,12 @@ Zero runtime dependencies again
 
 whoosh-reloaded had added two runtime dependencies:
 
-* ``cached-property`` -- removed; whoosh3 uses the standard library
+* ``cached-property`` -- removed; whoosh4 uses the standard library
   ``functools.cached_property`` (with a graceful fallback).
 * ``loguru`` -- removed; it was pulled in but not actually used for anything
   you relied on.
 
-whoosh3 installs with **no third-party runtime dependencies** -- pure Python,
+whoosh4 installs with **no third-party runtime dependencies** -- pure Python,
 no compiler, runs anywhere Python runs. If your environment previously
 installed ``cached-property`` or ``loguru`` *only* for whoosh-reloaded, you
 can drop them.
@@ -136,11 +136,11 @@ Things that did **not** change (so you don't have to worry)
 Frequently asked
 ================
 
-**Do I have to rename my imports to** ``whoosh3`` **?**
+**Do I have to rename my imports to** ``whoosh4`` **?**
    No. Always ``import whoosh``. Only the PyPI/``pip install`` name is
-   ``whoosh3``.
+   ``whoosh4``.
 
-**Can I install** ``whoosh3`` **alongside the old** ``Whoosh`` **?**
+**Can I install** ``whoosh4`` **alongside the old** ``Whoosh`` **?**
    Not safely -- both provide the ``whoosh`` import package, so pip will let
    one shadow the other. Uninstall the old one first (step 1 above).
 
@@ -148,14 +148,14 @@ Frequently asked
    Yes. The storage format is unchanged; open it the way you always have.
 
 **I maintain a library that depends on** ``Whoosh`` **. What should I pin?**
-   Depend on ``whoosh3`` and keep importing ``whoosh``. If you must support
+   Depend on ``whoosh4`` and keep importing ``whoosh``. If you must support
    both the old and new distributions during a transition, that is possible
-   but not recommended long-term; prefer moving to ``whoosh3``.
+   but not recommended long-term; prefer moving to ``whoosh4``.
 
 Tested against real downstream usage
 ====================================
 
-whoosh3's CI includes a ``test_downstream_compat.py`` suite that exercises the
+whoosh4's CI includes a ``test_downstream_compat.py`` suite that exercises the
 exact API surface a large real-world dependent --
 `paperless-ngx <https://github.com/paperless-ngx/paperless-ngx>`_ -- relies
 on: an ``AsyncWriter``, a mixed
@@ -167,6 +167,6 @@ is expected to be a one-line dependency change.
 
 If something *did* break when you migrated, that's a bug we want to know
 about -- please
-`open an issue <https://github.com/priya-sundaram-dev/whoosh/issues>`_ with a
+`open an issue <https://github.com/hisie/whoosh/issues>`_ with a
 minimal reproduction. Migration is supposed to be painless, and regressions
 are treated as high priority.

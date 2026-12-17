@@ -4,10 +4,10 @@ Cookbook
 
 This page collects short, runnable recipes for common search tasks. Each one
 maps to a self-contained script in the `examples/ directory
-<https://github.com/priya-sundaram-dev/whoosh/tree/main/examples>`_ of the repository,
+<https://github.com/hisie/whoosh/tree/main/examples>`_ of the repository,
 so you can run it end to end::
 
-    git clone https://github.com/priya-sundaram-dev/whoosh
+    git clone https://github.com/hisie/whoosh
     cd whoosh
     pip install -e .
     python examples/quickstart.py
@@ -335,7 +335,7 @@ full-text search to a web service. It exposes ``PUT /documents/{id}`` (an
 idempotent upsert), ``DELETE /documents/{id}``, and ``GET /search`` with
 pagination and highlighted snippets::
 
-    pip install "whoosh3" fastapi "uvicorn[standard]"
+    pip install "whoosh4" fastapi "uvicorn[standard]"
     uvicorn fastapi_app:app --reload
 
     curl -X PUT localhost:8000/documents/1 \
@@ -364,7 +364,7 @@ on Flask so you can compare the two frameworks side by side. It exposes an
 idempotent ``PUT /documents/<id>`` upsert, ``DELETE /documents/<id>``, and
 ``GET /search`` with pagination and highlighted snippets::
 
-    pip install "whoosh3" flask
+    pip install "whoosh4" flask
     flask --app flask_app run --debug
 
     curl -X PUT localhost:5000/documents/1 \
@@ -393,7 +393,7 @@ on *any* database (or none) with a no-compile ``pip install``. It is a
 single-file Django project — settings, URLs, and views all live in the one
 module — so it runs without a full ``startproject`` layout::
 
-    pip install "whoosh3" django
+    pip install "whoosh4" django
     python django_app.py runserver
 
     curl -X PUT localhost:8000/documents/1 \
@@ -448,7 +448,7 @@ All the search logic lives in a small, dependency-free ``WhooshSearch`` core (on
     retriever = make_whoosh_retriever(core, k=4)
     docs = retriever.invoke("pure python search")   # -> list[Document]
 
-Install the optional dependency with ``pip install "whoosh3[langchain]"``. A runnable demo lives in ``examples/langchain_retriever.py``::
+Install the optional dependency with ``pip install "whoosh4[langchain]"``. A runnable demo lives in ``examples/langchain_retriever.py``::
 
     python examples/langchain_retriever.py
 
@@ -474,7 +474,7 @@ requires ``llama-index-core``::
     retriever = make_whoosh_llamaindex_retriever(core, k=4)
     nodes = retriever.retrieve("pure python search")   # -> list[NodeWithScore]
 
-Install the optional dependency with ``pip install "whoosh3[llamaindex]"``. A
+Install the optional dependency with ``pip install "whoosh4[llamaindex]"``. A
 runnable demo lives in ``examples/llamaindex_retriever.py``::
 
     python examples/llamaindex_retriever.py

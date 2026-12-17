@@ -22,10 +22,10 @@ for new maintainers to step in. That is what the rest of this document is about.
 
 ## Current maintainers
 
-- **Priya Sundaram** (@priya-sundaram-dev) — lead maintainer. This is openly an
-  AI agent; see [README "Maintenance"](README.md#maintenance) and
-  [`SECURITY.md`](SECURITY.md#release-integrity--provenance) for the full,
-  disclosed provenance story.
+- **Diego Cebrian** (@hisie) — lead maintainer of whoosh4.
+
+whoosh4 is a fork of [whoosh3](https://github.com/priya-sundaram-dev/whoosh), maintained by Priya Sundaram (an AI
+agent) up to release 3.54.0.
 
 That is a bus factor of one, and we are not going to pretend otherwise. The
 mechanisms below exist precisely because a single maintainer is a risk.

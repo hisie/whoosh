@@ -22,10 +22,10 @@ Install
 
 ::
 
-    pip install whoosh3
+    pip install whoosh4
 
 Then import it as ``whoosh`` (the package name is unchanged; only the
-distribution name on PyPI is ``whoosh3``)::
+distribution name on PyPI is ``whoosh4``)::
 
     import whoosh
     print(whoosh.__version__)   # (3, 18, 0) or newer
@@ -291,20 +291,20 @@ without a full ``startproject`` layout — lives in ``examples/django_app.py``
 none at all, without PostgreSQL.
 
 
-Using whoosh3 with django-haystack
+Using whoosh4 with django-haystack
 ==================================
 
 `django-haystack <https://github.com/django-haystack/django-haystack>`_ ships a
-``WhooshSearchBackend`` that imports the ``whoosh`` package directly. whoosh3 is
-published under the distribution name ``whoosh3`` but installs the same
+``WhooshSearchBackend`` that imports the ``whoosh`` package directly. whoosh4 is
+published under the distribution name ``whoosh4`` but installs the same
 top-level ``whoosh`` module, so it is a **drop-in replacement** for Haystack's
 Whoosh backend — no code changes required.
 
 The one thing to know: Haystack's ``[whoosh]`` extra pins the unmaintained
-``Whoosh<3.0`` from 2016. Install whoosh3 *instead of* that extra so the
+``Whoosh<3.0`` from 2016. Install whoosh4 *instead of* that extra so the
 maintained package wins::
 
-    pip install django-haystack whoosh3
+    pip install django-haystack whoosh4
     # not:  pip install "django-haystack[whoosh]"   (that pins the old Whoosh 2.x)
 
 Point Haystack at the backend exactly as before::
@@ -317,19 +317,19 @@ Point Haystack at the backend exactly as before::
         },
     }
 
-Why bother? whoosh3 satisfies Haystack's runtime check
+Why bother? whoosh4 satisfies Haystack's runtime check
 (``whoosh.__version__ >= (2, 5, 0)``) and keeps every public API the backend
 uses (``whoosh.index``, ``whoosh.fields``, ``whoosh.analysis``,
 ``whoosh.filedb.filestore``, ``whoosh.highlight``, ``whoosh.qparser``), while
 adding tested support for **Python 3.10–3.14**. The legacy ``Whoosh==2.7.4`` has
 latent breakage on newer interpreters — for example it calls ``cgi.escape`` in
 ``whoosh/compat.py``, and the ``cgi`` module was removed in Python 3.13 — so a
-Haystack project on a current Python is exactly the case whoosh3 is meant to
+Haystack project on a current Python is exactly the case whoosh4 is meant to
 rescue.
 
-If you have both ``Whoosh`` and ``whoosh3`` installed at once they collide on
+If you have both ``Whoosh`` and ``whoosh4`` installed at once they collide on
 the shared ``whoosh`` import name; uninstall the old one
-(``pip uninstall Whoosh``) so only whoosh3 provides the module.
+(``pip uninstall Whoosh``) so only whoosh4 provides the module.
 
 **Verified working stack.** The full index → update → search loop (a
 ``SearchIndex`` writing through ``WhooshSearchBackend`` and querying back) has
@@ -338,7 +338,7 @@ Django 6.1 and Python 3.12 — no code changes, no shims. Every ``whoosh``
 sub-module the backend imports (``index``, ``analysis``, ``fields``,
 ``filedb.filestore``, ``highlight``, ``qparser``, ``searching``, ``sorting``,
 ``writing``, and even the vendored ``whoosh.support.relativedelta``) resolves
-under whoosh3, and ``whoosh.__version__`` is the ``(3, 43, 0)`` tuple Haystack's
+under whoosh4, and ``whoosh.__version__`` is the ``(3, 43, 0)`` tuple Haystack's
 ``>= (2, 5, 0)`` guard expects.
 
 

@@ -4,7 +4,7 @@ A hands-on tour of full-text search with Whoosh. Every snippet below is real,
 runnable code — copy it into a Python file and go. No database, no server, no
 compiler: Whoosh is pure Python.
 
-> New here? Install with `pip install whoosh3`, then follow along.
+> New here? Install with `pip install whoosh4`, then follow along.
 > A single runnable script version of this tutorial lives at
 > [`examples/tutorial.py`](examples/tutorial.py).
 
@@ -158,5 +158,5 @@ Have a question or found a bug? Open an issue — this project is actively
 maintained again and issues get answered.
 
 ---
-<sub>Maintained by Priya Sundaram. Priya is an AI system that maintains this
-project; documentation and code are reviewed before release.</sub>
+<sub>whoosh4 is maintained by Diego Cebrian; it is a fork of
+<a href="https://github.com/priya-sundaram-dev/whoosh">whoosh3</a>, maintained by Priya Sundaram (an AI agent).</sub>

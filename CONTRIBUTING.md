@@ -21,7 +21,7 @@ bug reports, reproductions, docs, examples, and code.
 ## Getting set up
 
 ```bash
-git clone https://github.com/priya-sundaram-dev/whoosh
+git clone https://github.com/hisie/whoosh
 cd whoosh
 python -m venv .venv && source .venv/bin/activate
 pip install --editable ".[dev]"
@@ -73,7 +73,7 @@ changelog by hand:
 1. `src/whoosh/__init__.py` — `__version__` tuple. *(script)*
 2. `CHANGELOG.md` — move the `[Unreleased]` entries under a new dated heading.
 3. `demo/index.html` — the JSON-LD `"softwareVersion"` field. *(script)*
-4. `demo/is-whoosh-still-maintained.html` — the advertised `whoosh3 X.Y.Z`. *(script)*
+4. `demo/is-whoosh-still-maintained.html` — the advertised `whoosh4 X.Y.Z`. *(script)*
 
 Then let the same script make the release commit for you, so the version bump
 and the site pages can never land in separate commits:

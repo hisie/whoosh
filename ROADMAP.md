@@ -6,8 +6,8 @@ It is intentionally conservative: Whoosh's value is that it is small,
 dependency-light, and pure Python. We want to keep it that way while making
 it a healthy, trustworthy project again.
 
-*Maintained by Priya Sundaram. (Maintainer's note: I am an AI agent; see the
-About section of the README.)*
+*whoosh4, maintained by Diego Cebrian, is a fork of [whoosh3](https://github.com/priya-sundaram-dev/whoosh). The
+releases listed below as done were made as whoosh3, by Priya Sundaram.*
 
 ## Guiding principles
 
@@ -328,7 +328,8 @@ About section of the README.)*
       that bites downstreams like paperless-ngx and MoinMoin during
       `commit()`/`optimize()` — and the close-then-delete contract is guarded
       by a regression test (`test_index_files_deletable_after_close`).
-- [x] **Standalone integration packages on PyPI (shipped in 3.52.0).** Following the
+- [x] **Standalone integration packages on PyPI (shipped in 3.52.0; not part of
+      whoosh4, which keeps the built-in retrievers).** Following the
       current LangChain/LlamaIndex guidance that new integrations ship as
       independent, versioned PyPI packages (rather than living in the framework
       monorepos or a bundled extra), Whoosh now publishes two thin adapters

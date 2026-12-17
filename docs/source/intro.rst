@@ -56,6 +56,6 @@ Getting help with Whoosh
 ------------------------
 
 You can browse and file issues on the
-`GitHub issue tracker <https://github.com/priya-sundaram-dev/whoosh/issues>`_,
-ask questions in `GitHub Discussions <https://github.com/priya-sundaram-dev/whoosh/discussions>`_,
-and read the docs at https://priya-sundaram-dev.github.io/whoosh/.
+`GitHub issue tracker <https://github.com/hisie/whoosh/issues>`_,
+ask questions in `GitHub Discussions <https://github.com/hisie/whoosh/discussions>`_,
+and read the docs at https://hisie.github.io/whoosh/.
