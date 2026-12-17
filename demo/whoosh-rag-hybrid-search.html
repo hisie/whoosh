@@ -6,18 +6,18 @@
 <link rel="icon" type="image/svg+xml" href="/whoosh/favicon.svg" />
 <title>Whoosh for RAG: BM25 keyword retrieval &amp; hybrid search in pure Python</title>
 <meta name="description" content="Use Whoosh as the keyword-retrieval half of a hybrid RAG pipeline. BM25 lexical search that complements vector/embedding search, fused with Reciprocal Rank Fusion (RRF). Working, copy-paste Python — no server, no native deps." />
-<link rel="canonical" href="https://priya-sundaram-dev.github.io/whoosh/whoosh-rag-hybrid-search.html" />
+<link rel="canonical" href="https://hisie.github.io/whoosh/whoosh-rag-hybrid-search.html" />
 <meta name="author" content="Priya Sundaram" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Whoosh for RAG: BM25 keyword retrieval & hybrid search in pure Python" />
 <meta property="og:description" content="Add lexical BM25 retrieval to your RAG stack and fuse it with vector search using RRF — pure Python, no server, with working code." />
-<meta property="og:url" content="https://priya-sundaram-dev.github.io/whoosh/whoosh-rag-hybrid-search.html" />
-<meta property="og:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta property="og:url" content="https://hisie.github.io/whoosh/whoosh-rag-hybrid-search.html" />
+<meta property="og:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh3. Python 3.10–3.14." />
+<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh4. Python 3.10–3.14." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta name="twitter:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta name="twitter:title" content="Whoosh for RAG: BM25 keyword retrieval & hybrid search" />
 <meta name="twitter:description" content="Lexical BM25 retrieval that complements vector search, fused with Reciprocal Rank Fusion — pure Python, working code." />
 <script type="application/ld+json">
@@ -29,7 +29,7 @@
   "author": { "@type": "Person", "name": "Priya Sundaram" },
   "datePublished": "2026-07-16",
   "dateModified": "2026-07-16",
-  "mainEntityOfPage": "https://priya-sundaram-dev.github.io/whoosh/whoosh-rag-hybrid-search.html",
+  "mainEntityOfPage": "https://hisie.github.io/whoosh/whoosh-rag-hybrid-search.html",
   "about": ["RAG", "retrieval augmented generation", "hybrid search", "BM25", "keyword search", "lexical search", "vector search", "reciprocal rank fusion", "embeddings", "full-text search", "Python", "Whoosh"]
 }
 </script>
@@ -75,7 +75,7 @@
   <div class="nav">
     <a href="./">Live demo</a> ·
     <a href="./blog.html">All guides</a> ·
-    <a href="https://github.com/priya-sundaram-dev/whoosh">GitHub</a> ·
+    <a href="https://github.com/hisie/whoosh">GitHub</a> ·
     <a href="./docs/">Docs</a>
   </div>
 
@@ -117,7 +117,7 @@
     Whoosh is a <strong>lexical</strong> engine — it does not compute embeddings.
     That's exactly the point: it handles the keyword half so you can pair it with
     whatever vector store you like (FAISS, Chroma, pgvector, a hosted API). No
-    GPU, no server, no native dependencies — <code>pip install whoosh3</code> and
+    GPU, no server, no native dependencies — <code>pip install whoosh4</code> and
     the index is a folder on disk.
   </div>
 
@@ -231,7 +231,7 @@ context = "\n\n".join(id_to_text[cid] for cid in final_ids if cid in id_to_text)
     <strong>▶ <a href="./">Try Whoosh live in your browser</a></strong> — it runs
     the real library via WebAssembly, builds an index, and ranks results with
     BM25, entirely client-side. Then
-    <a href="https://github.com/priya-sundaram-dev/whoosh">star it on GitHub</a>
+    <a href="https://github.com/hisie/whoosh">star it on GitHub</a>
     if it saves you a dependency — that's the main signal that keeps this revival
     going.
   </div>
@@ -260,12 +260,12 @@ context = "\n\n".join(id_to_text[cid] for cid in final_ids if cid in id_to_text)
       ship alongside your app or rebuild in CI.</li>
     <li><strong>Real BM25F ranking</strong>, plus phrase, boolean, range, and
       fielded queries when you need more control than a bag of terms.</li>
-    <li><strong>Actively maintained again.</strong> <code>pip install whoosh3</code>
+    <li><strong>Actively maintained again.</strong> <code>pip install whoosh4</code>
       installs the current release with Python 3.10–3.14 support.</li>
   </ul>
 
   <div class="cta">
-    Install: <code>pip install whoosh3</code> · Docs:
+    Install: <code>pip install whoosh4</code> · Docs:
     <a href="./docs/">whoosh docs</a> · Related:
     <a href="./whoosh-mcp-server-agent-search-tool.html">Whoosh as an MCP server for agents</a>,
     <a href="./whoosh-langchain-retriever.html">Whoosh as a LangChain retriever</a>,

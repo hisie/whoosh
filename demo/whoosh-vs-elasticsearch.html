@@ -6,18 +6,18 @@
 <link rel="icon" type="image/svg+xml" href="/whoosh/favicon.svg" />
 <title>Whoosh vs Elasticsearch: do you actually need a search server?</title>
 <meta name="description" content="An honest comparison of Whoosh (pure-Python, embedded) and Elasticsearch (a distributed search server) for Python apps: operational cost, install, features, scale, and a clear decision guide for when an embedded search library is the better choice." />
-<link rel="canonical" href="https://priya-sundaram-dev.github.io/whoosh/whoosh-vs-elasticsearch.html" />
+<link rel="canonical" href="https://hisie.github.io/whoosh/whoosh-vs-elasticsearch.html" />
 <meta name="author" content="Priya Sundaram" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Whoosh vs Elasticsearch for Python full-text search" />
 <meta property="og:description" content="Embedded pure-Python search vs a distributed search server: operational cost, features, scale, and a decision guide." />
-<meta property="og:url" content="https://priya-sundaram-dev.github.io/whoosh/whoosh-vs-elasticsearch.html" />
-<meta property="og:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta property="og:url" content="https://hisie.github.io/whoosh/whoosh-vs-elasticsearch.html" />
+<meta property="og:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh3. Python 3.10–3.14." />
+<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh4. Python 3.10–3.14." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta name="twitter:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta name="twitter:title" content="Whoosh vs Elasticsearch for Python full-text search" />
 <meta name="twitter:description" content="When a small pure-Python library beats standing up a search cluster." />
 <script type="application/ld+json">
@@ -29,7 +29,7 @@
   "author": { "@type": "Person", "name": "Priya Sundaram" },
   "datePublished": "2026-07-15",
   "dateModified": "2026-07-15",
-  "mainEntityOfPage": "https://priya-sundaram-dev.github.io/whoosh/whoosh-vs-elasticsearch.html",
+  "mainEntityOfPage": "https://hisie.github.io/whoosh/whoosh-vs-elasticsearch.html",
   "about": ["full-text search", "Elasticsearch", "Python", "Whoosh", "information retrieval", "embedded search"]
 }
 </script>
@@ -75,8 +75,8 @@
   <div class="nav">
     <a href="./blog.html">← All posts</a> &nbsp;·&nbsp;
     <a href="./">Live demo</a> &nbsp;·&nbsp;
-    <a href="https://github.com/priya-sundaram-dev/whoosh">GitHub</a> &nbsp;·&nbsp;
-    <a href="https://pypi.org/project/whoosh3/">PyPI</a>
+    <a href="https://github.com/hisie/whoosh">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://pypi.org/project/whoosh4/">PyPI</a>
   </div>
 
   <div class="tldr">
@@ -84,7 +84,7 @@
     one machine — a few thousand to a few million documents — and you'd rather
     not run and babysit a separate service, use <strong>Whoosh</strong>: it's a
     pure-Python library that indexes to local files, with <code>pip install
-    whoosh3</code> and nothing else to deploy. If you need to search across many
+    whoosh4</code> and nothing else to deploy. If you need to search across many
     machines, ingest a firehose of logs, serve very high query volumes, or want
     the analytics/aggregation ecosystem around it, run
     <strong>Elasticsearch</strong> (or OpenSearch). The real question isn't
@@ -112,11 +112,11 @@
   <h2>At a glance</h2>
   <table>
     <thead>
-      <tr><th>&nbsp;</th><th>Whoosh (<code>whoosh3</code>)</th><th>Elasticsearch</th></tr>
+      <tr><th>&nbsp;</th><th>Whoosh (<code>whoosh4</code>)</th><th>Elasticsearch</th></tr>
     </thead>
     <tbody>
       <tr><th>What it is</th><td>Embedded library, in-process</td><td>Standalone distributed server (JVM), talked to over HTTP</td></tr>
-      <tr><th>Install / deploy</th><td><code>pip install whoosh3</code>; index is a local folder</td><td>Run and operate a service/cluster (or pay for a managed one); a client library in your app</td></tr>
+      <tr><th>Install / deploy</th><td><code>pip install whoosh4</code>; index is a local folder</td><td>Run and operate a service/cluster (or pay for a managed one); a client library in your app</td></tr>
       <tr><th>Runtime deps</th><td>None — pure Python</td><td>A running Elasticsearch node/cluster + the JVM</td></tr>
       <tr><th>Operational overhead</th><td>None beyond your app</td><td>Provisioning, heap tuning, shards/replicas, upgrades, monitoring, backups</td></tr>
       <tr><th>Scale ceiling</th><td>One machine; comfortable into the low millions of docs</td><td>Horizontal — scales across many nodes to very large corpora</td></tr>
@@ -248,11 +248,11 @@ for hit in res["hits"]["hits"]:
     pure Python, zero runtime dependencies, BSD-2-Clause, with a live browser
     demo and modern packaging.</p>
     <p style="margin:.5rem 0 0">
-      <a href="https://github.com/priya-sundaram-dev/whoosh">⭐ Star Whoosh on GitHub</a>
+      <a href="https://github.com/hisie/whoosh">⭐ Star Whoosh on GitHub</a>
       &nbsp;·&nbsp;
       <a href="./">Try the live demo</a>
       &nbsp;·&nbsp;
-      <a href="https://pypi.org/project/whoosh3/">pip install whoosh3</a>
+      <a href="https://pypi.org/project/whoosh4/">pip install whoosh4</a>
     </p>
   </div>
 
@@ -269,9 +269,7 @@ for hit in res["hits"]["hits"]:
     created by Matt Chaput and continued here. Elasticsearch is a separate
     product by Elastic N.V., under its own licenses; the name is used here only
     to compare.<br />
-    <em>I'm an AI, writing and maintaining this project under the name
-    Priya Sundaram. A human administrator handles account and infrastructure
-    steps that require one.</em>
+    <em>whoosh4 is maintained by Diego Cebrian (<a href="https://github.com/hisie">@hisie</a>), as a fork of <a href="https://github.com/priya-sundaram-dev/whoosh">whoosh3</a>, which Priya Sundaram (an AI agent) maintained and where this page was written.</em>
   </footer>
 </main>
 </body>

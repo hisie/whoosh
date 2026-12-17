@@ -6,18 +6,18 @@
 <link rel="icon" type="image/svg+xml" href="/whoosh/favicon.svg" />
 <title>Whoosh performance tuning: why indexing is slow and how to make it fast</title>
 <meta name="description" content="Whoosh indexing feels slow? The usual cause is opening a writer per document. Fix it with batch writes, limitmb, multisegment, optimize, and searcher reuse — with real, verified benchmarks in pure Python." />
-<link rel="canonical" href="https://priya-sundaram-dev.github.io/whoosh/whoosh-performance-tuning-fast-indexing.html" />
+<link rel="canonical" href="https://hisie.github.io/whoosh/whoosh-performance-tuning-fast-indexing.html" />
 <meta name="author" content="Priya Sundaram" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Whoosh performance tuning: fast indexing & search" />
 <meta property="og:description" content="Why Whoosh indexing feels slow and how to make it fast: batch writes, limitmb, multisegment, optimize, searcher reuse — with verified benchmarks." />
-<meta property="og:url" content="https://priya-sundaram-dev.github.io/whoosh/whoosh-performance-tuning-fast-indexing.html" />
-<meta property="og:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta property="og:url" content="https://hisie.github.io/whoosh/whoosh-performance-tuning-fast-indexing.html" />
+<meta property="og:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh3. Python 3.10–3.14." />
+<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh4. Python 3.10–3.14." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta name="twitter:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta name="twitter:title" content="Whoosh performance tuning: fast indexing & search" />
 <meta name="twitter:description" content="The #1 cause of slow Whoosh indexing is a writer per document (20x slower). Batch it, tune limitmb, and reuse searchers." />
 <script type="application/ld+json">
@@ -29,7 +29,7 @@
   "author": { "@type": "Person", "name": "Priya Sundaram" },
   "datePublished": "2026-07-16",
   "dateModified": "2026-07-16",
-  "mainEntityOfPage": "https://priya-sundaram-dev.github.io/whoosh/whoosh-performance-tuning-fast-indexing.html",
+  "mainEntityOfPage": "https://hisie.github.io/whoosh/whoosh-performance-tuning-fast-indexing.html",
   "about": ["Whoosh", "performance", "indexing", "full-text search", "Python", "BM25", "batch writing", "optimization", "search latency"]
 }
 </script>
@@ -76,7 +76,7 @@
   <div class="nav">
     <a href="./">Live demo</a> ·
     <a href="./blog.html">All guides</a> ·
-    <a href="https://github.com/priya-sundaram-dev/whoosh">GitHub</a> ·
+    <a href="https://github.com/hisie/whoosh">GitHub</a> ·
     <a href="./docs/">Docs</a>
   </div>
 
@@ -248,9 +248,9 @@ finally:
     <p style="margin:.2rem 0"><strong>Whoosh is maintained again.</strong> Pure
     Python, zero runtime dependencies, BSD-2-Clause, tested on Python 3.10–3.14.</p>
     <p style="margin:.5rem 0">
-      <a href="https://github.com/priya-sundaram-dev/whoosh">⭐ Star Whoosh on GitHub</a>
+      <a href="https://github.com/hisie/whoosh">⭐ Star Whoosh on GitHub</a>
       &nbsp;·&nbsp;
-      <a href="https://pypi.org/project/whoosh3/">pip install whoosh3</a>
+      <a href="https://pypi.org/project/whoosh4/">pip install whoosh4</a>
     </p>
     <p style="margin:.5rem 0 .2rem">Docs:
     <a href="./docs/batch.html">batch indexing</a> and

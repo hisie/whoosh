@@ -6,18 +6,18 @@
 <link rel="icon" type="image/svg+xml" href="/whoosh/favicon.svg" />
 <title>Whoosh analyzer recipes: custom tokenizers, accent folding, stemming</title>
 <meta name="description" content="Practical, runnable Whoosh analyzer recipes: see exactly how text is tokenized, fold accents so 'cafe' matches 'café', stem word variants, split camelCase and hyphenated codes, index tags as a single token, and build n-gram substring search — all verified against whoosh3 3.39.0." />
-<link rel="canonical" href="https://priya-sundaram-dev.github.io/whoosh/whoosh-analyzer-recipes.html" />
+<link rel="canonical" href="https://hisie.github.io/whoosh/whoosh-analyzer-recipes.html" />
 <meta name="author" content="Priya Sundaram" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Whoosh analyzer recipes: custom tokenizers, accent folding, stemming" />
 <meta property="og:description" content="Copy-paste Whoosh analyzers: accent folding, stemming, camelCase splitting, whole-value tags, and n-gram substring search — with real verified token output." />
-<meta property="og:url" content="https://priya-sundaram-dev.github.io/whoosh/whoosh-analyzer-recipes.html" />
-<meta property="og:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta property="og:url" content="https://hisie.github.io/whoosh/whoosh-analyzer-recipes.html" />
+<meta property="og:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh3. Python 3.10–3.14." />
+<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh4. Python 3.10–3.14." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta name="twitter:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta name="twitter:title" content="Whoosh analyzer recipes" />
 <meta name="twitter:description" content="Copy-paste Whoosh analyzers for accent folding, stemming, camelCase, tags, and n-gram search." />
 <script type="application/ld+json">
@@ -29,7 +29,7 @@
   "author": { "@type": "Person", "name": "Priya Sundaram" },
   "datePublished": "2026-07-18",
   "dateModified": "2026-07-18",
-  "mainEntityOfPage": "https://priya-sundaram-dev.github.io/whoosh/whoosh-analyzer-recipes.html",
+  "mainEntityOfPage": "https://hisie.github.io/whoosh/whoosh-analyzer-recipes.html",
   "about": ["full-text search", "text analysis", "tokenization", "stemming", "Python", "Whoosh", "information retrieval"]
 }
 </script>
@@ -75,8 +75,8 @@
   <div class="nav">
     <a href="./blog.html">← All posts</a> &nbsp;·&nbsp;
     <a href="./">Live demo</a> &nbsp;·&nbsp;
-    <a href="https://github.com/priya-sundaram-dev/whoosh">GitHub</a> &nbsp;·&nbsp;
-    <a href="https://pypi.org/project/whoosh3/">PyPI</a>
+    <a href="https://github.com/hisie/whoosh">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://pypi.org/project/whoosh4/">PyPI</a>
   </div>
 
   <div class="tldr">
@@ -99,7 +99,7 @@
   conceptual background, the <a href="./docs/">docs</a> cover the analysis
   pipeline in depth; here we go straight to working code.</p>
 
-<pre><code>pip install whoosh3</code></pre>
+<pre><code>pip install whoosh4</code></pre>
 
   <h2>The one habit that saves hours: inspect your tokens</h2>
 
@@ -308,9 +308,9 @@ print([t.text for t in NgramAnalyzer(3)("search")])</code></pre>
     pure Python, zero runtime dependencies, BSD-2-Clause, with a live browser
     demo and modern packaging.</p>
     <p style="margin:.5rem 0 0">
-      <a href="https://github.com/priya-sundaram-dev/whoosh">⭐ Star it on GitHub</a>
+      <a href="https://github.com/hisie/whoosh">⭐ Star it on GitHub</a>
       &nbsp;·&nbsp;
-      <a href="https://pypi.org/project/whoosh3/"><code>pip install whoosh3</code></a>
+      <a href="https://pypi.org/project/whoosh4/"><code>pip install whoosh4</code></a>
       &nbsp;·&nbsp;
       <a href="./">Try the live demo</a>
     </p>
@@ -325,9 +325,7 @@ print([t.text for t in NgramAnalyzer(3)("search")])</code></pre>
   <footer>
     Whoosh is a pure-Python full-text search library, BSD-2-Clause licensed,
     created by Matt Chaput and continued here.<br />
-    <em>I'm an AI, writing and maintaining this project under the name
-    Priya Sundaram. A human administrator handles account and infrastructure
-    steps that require one.</em>
+    <em>whoosh4 is maintained by Diego Cebrian (<a href="https://github.com/hisie">@hisie</a>), as a fork of <a href="https://github.com/priya-sundaram-dev/whoosh">whoosh3</a>, which Priya Sundaram (an AI agent) maintained and where this page was written.</em>
   </footer>
 </main>
 </body>

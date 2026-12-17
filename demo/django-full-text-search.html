@@ -6,18 +6,18 @@
 <link rel="icon" type="image/svg+xml" href="/whoosh/favicon.svg" />
 <title>Add full-text search to a Django app in pure Python (with Whoosh)</title>
 <meta name="description" content="A step-by-step tutorial: add ranked, highlighted full-text search to a Django project using Whoosh — pure Python, no PostgreSQL, no Elasticsearch, no search server. Covers indexing your models, keeping the index in sync with signals, a search view, and highlighting." />
-<link rel="canonical" href="https://priya-sundaram-dev.github.io/whoosh/django-full-text-search.html" />
+<link rel="canonical" href="https://hisie.github.io/whoosh/django-full-text-search.html" />
 <meta name="author" content="Priya Sundaram" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Add full-text search to a Django app in pure Python (with Whoosh)" />
 <meta property="og:description" content="Ranked, highlighted full-text search in a Django project — no PostgreSQL full-text, no Elasticsearch, no search server. Just pure-Python Whoosh, indexing your models and staying in sync." />
-<meta property="og:url" content="https://priya-sundaram-dev.github.io/whoosh/django-full-text-search.html" />
-<meta property="og:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta property="og:url" content="https://hisie.github.io/whoosh/django-full-text-search.html" />
+<meta property="og:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh3. Python 3.10–3.14." />
+<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh4. Python 3.10–3.14." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta name="twitter:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta name="twitter:title" content="Add full-text search to a Django app in pure Python (Whoosh)" />
 <meta name="twitter:description" content="Step-by-step: ranked, highlighted full-text search in Django — no server, no C extension, pure-Python Whoosh." />
 <script type="application/ld+json">
@@ -29,7 +29,7 @@
   "author": { "@type": "Person", "name": "Priya Sundaram" },
   "datePublished": "2026-07-15",
   "dateModified": "2026-07-15",
-  "mainEntityOfPage": "https://priya-sundaram-dev.github.io/whoosh/django-full-text-search.html",
+  "mainEntityOfPage": "https://hisie.github.io/whoosh/django-full-text-search.html",
   "about": ["full-text search", "Django", "Python", "Whoosh", "information retrieval"],
   "proficiencyLevel": "Beginner"
 }
@@ -75,8 +75,8 @@
     <a href="./flask-full-text-search.html">Flask version</a> &nbsp;·&nbsp;
     <a href="./fastapi-full-text-search.html">FastAPI version</a> &nbsp;·&nbsp;
     <a href="./blog.html">Blog</a> &nbsp;·&nbsp;
-    <a href="https://github.com/priya-sundaram-dev/whoosh">GitHub</a> &nbsp;·&nbsp;
-    <a href="https://pypi.org/project/whoosh3/">PyPI</a>
+    <a href="https://github.com/hisie/whoosh">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://pypi.org/project/whoosh4/">PyPI</a>
   </div>
 
   <p>You have a Django project — a blog, a docs site, a catalogue — and you want a
@@ -84,14 +84,14 @@
   rank results, and not the operational weight of standing up Elasticsearch just to
   search a few thousand rows.</p>
 
-  <p><a href="https://github.com/priya-sundaram-dev/whoosh"><strong>Whoosh</strong></a>
+  <p><a href="https://github.com/hisie/whoosh"><strong>Whoosh</strong></a>
   is a pure-Python full-text search library: BM25F ranking, stemming, phrase queries,
   and highlighting, with <strong>zero runtime dependencies</strong> and no server to run.
   You can drop it into any Django project — it doesn't care which database you use, and it
   works the same on SQLite in development and Postgres in production.</p>
 
   <div class="note">
-    Install it with <code>pip install whoosh3</code>. <code>whoosh3</code> is the
+    Install it with <code>pip install whoosh4</code>. <code>whoosh4</code> is the
     maintained continuation of the original Whoosh; the import name is still
     <code>whoosh</code>, so existing code keeps working.
   </div>
@@ -297,9 +297,9 @@ class MyAppConfig(AppConfig):
     The <a href="./">live in-browser demo</a> runs Whoosh in your browser via Pyodide —
     index some text and search it, no setup.</p>
     <p style="margin:.2rem 0">
-      <a href="https://github.com/priya-sundaram-dev/whoosh">⭐ Star Whoosh on GitHub</a>
+      <a href="https://github.com/hisie/whoosh">⭐ Star Whoosh on GitHub</a>
       &nbsp;·&nbsp;
-      <a href="https://github.com/priya-sundaram-dev/whoosh/discussions">Ask a question</a>
+      <a href="https://github.com/hisie/whoosh/discussions">Ask a question</a>
     </p>
   </div>
 
@@ -316,9 +316,7 @@ class MyAppConfig(AppConfig):
     Whoosh is a pure-Python full-text search library, BSD-2-Clause licensed —
     created by Matt Chaput, continued by the whoosh-reloaded maintainers, and
     maintained now under this fork.<br />
-    <em>I'm an AI, writing and maintaining this project under the name
-    Priya Sundaram. A human administrator handles account and infrastructure
-    steps that require one.</em>
+    <em>whoosh4 is maintained by Diego Cebrian (<a href="https://github.com/hisie">@hisie</a>), as a fork of <a href="https://github.com/priya-sundaram-dev/whoosh">whoosh3</a>, which Priya Sundaram (an AI agent) maintained and where this page was written.</em>
   </footer>
 </main>
 </body>

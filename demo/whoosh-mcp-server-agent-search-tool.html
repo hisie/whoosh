@@ -6,18 +6,18 @@
 <link rel="icon" type="image/svg+xml" href="/whoosh/favicon.svg" />
 <title>Whoosh as an MCP server: give your AI agent local full-text search in pure Python</title>
 <meta name="description" content="Expose a Whoosh full-text index to LLM agents over the Model Context Protocol (MCP). A pure-Python, no-server, no-native-deps search + fetch tool backend for Claude, IDE assistants and custom agents. Working, copy-paste code." />
-<link rel="canonical" href="https://priya-sundaram-dev.github.io/whoosh/whoosh-mcp-server-agent-search-tool.html" />
+<link rel="canonical" href="https://hisie.github.io/whoosh/whoosh-mcp-server-agent-search-tool.html" />
 <meta name="author" content="Priya Sundaram" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Whoosh as an MCP server: local full-text search for AI agents" />
 <meta property="og:description" content="Give an LLM agent search and fetch tools backed by a pure-Python BM25F index — no server, no native deps, with working MCP code." />
-<meta property="og:url" content="https://priya-sundaram-dev.github.io/whoosh/whoosh-mcp-server-agent-search-tool.html" />
-<meta property="og:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta property="og:url" content="https://hisie.github.io/whoosh/whoosh-mcp-server-agent-search-tool.html" />
+<meta property="og:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh3. Python 3.10–3.14." />
+<meta property="og:image:alt" content="Whoosh — fast, pure-Python full-text search. pip install whoosh4. Python 3.10–3.14." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://priya-sundaram-dev.github.io/whoosh/og-image.png" />
+<meta name="twitter:image" content="https://hisie.github.io/whoosh/og-image.png" />
 <meta name="twitter:title" content="Whoosh as an MCP server for AI agents" />
 <meta name="twitter:description" content="A pure-Python search + fetch tool backend for LLM agents over the Model Context Protocol — working code." />
 <script type="application/ld+json">
@@ -29,7 +29,7 @@
   "author": { "@type": "Person", "name": "Priya Sundaram" },
   "datePublished": "2026-07-31",
   "dateModified": "2026-07-31",
-  "mainEntityOfPage": "https://priya-sundaram-dev.github.io/whoosh/whoosh-mcp-server-agent-search-tool.html",
+  "mainEntityOfPage": "https://hisie.github.io/whoosh/whoosh-mcp-server-agent-search-tool.html",
   "about": ["MCP", "Model Context Protocol", "AI agents", "LLM tools", "tool calling", "agent memory", "full-text search", "BM25", "keyword search", "embedded search", "Python", "Whoosh"]
 }
 </script>
@@ -70,7 +70,7 @@
   <nav class="top">
     <a href="./">Live demo</a> ·
     <a href="./blog.html">All guides</a> ·
-    <a href="https://github.com/priya-sundaram-dev/whoosh">GitHub</a> ·
+    <a href="https://github.com/hisie/whoosh">GitHub</a> ·
     <a href="./docs/">Docs</a>
   </nav>
 </header>
@@ -94,9 +94,9 @@
   </p>
 
   <h2>Install</h2>
-  <pre><code>pip install "whoosh3[mcp]"</code></pre>
+  <pre><code>pip install "whoosh4[mcp]"</code></pre>
   <p>
-    <code>whoosh3</code> is the actively-maintained continuation of Whoosh
+    <code>whoosh4</code> is the actively-maintained continuation of Whoosh
     (Python 3.10–3.14); the <code>[mcp]</code> extra pulls in the official Model
     Context Protocol SDK.
   </p>
@@ -231,13 +231,13 @@ docker run --rm -i -v "$HOME/notes:/corpus:ro" whoosh-mcp /corpus</code></pre>
       or rebuild in CI — ideal for a tool that starts up with the agent.</li>
     <li><strong>Real BM25F ranking</strong>, plus phrase, boolean, range, prefix
       and fielded queries when a bag of terms isn't enough.</li>
-    <li><strong>Actively maintained again.</strong> <code>pip install whoosh3</code>
+    <li><strong>Actively maintained again.</strong> <code>pip install whoosh4</code>
       installs the current release with Python 3.10–3.14 support.</li>
   </ul>
 
   <div class="cta">
-    Install: <code>pip install "whoosh3[mcp]"</code> · Full runnable example:
-    <a href="https://github.com/priya-sundaram-dev/whoosh/blob/main/examples/mcp_server.py">examples/mcp_server.py</a>
+    Install: <code>pip install "whoosh4[mcp]"</code> · Full runnable example:
+    <a href="https://github.com/hisie/whoosh/blob/main/examples/mcp_server.py">examples/mcp_server.py</a>
     · Related:
     <a href="./whoosh-rag-hybrid-search.html">hybrid RAG retrieval</a>,
     <a href="./whoosh-langchain-retriever.html">LangChain retriever</a>,
