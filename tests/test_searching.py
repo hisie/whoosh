@@ -1,5 +1,5 @@
 import copy
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from itertools import permutations, zip_longest
 
 import pytest
@@ -424,7 +424,7 @@ def test_not_of_nested_empty_group_matches_nothing():
 
 
 def test_open_date_ranges():
-    basedate = datetime(2011, 1, 24, 6, 25, 0, 0, tzinfo=timezone.utc)
+    basedate = datetime(2011, 1, 24, 6, 25, 0, 0, tzinfo=UTC)
     domain = [basedate + timedelta(days=n) for n in range(-20, 20)]
 
     schema = fields.Schema(date=fields.DATETIME(stored=True))
@@ -441,7 +441,7 @@ def test_open_date_ranges():
         r = [hit["date"] for hit in s.search(q, limit=None)]
         assert len(r) > 0
         target = [
-            d for d in domain if d >= datetime(2011, 1, 10, 6, 25, tzinfo=timezone.utc)
+            d for d in domain if d >= datetime(2011, 1, 10, 6, 25, tzinfo=UTC)
         ]
         assert r == target
 
@@ -449,7 +449,7 @@ def test_open_date_ranges():
         r = [hit["date"] for hit in s.search(q, limit=None)]
         assert len(r) > 0
         target = [
-            d for d in domain if d <= datetime(2011, 1, 30, 6, 25, tzinfo=timezone.utc)
+            d for d in domain if d <= datetime(2011, 1, 30, 6, 25, tzinfo=UTC)
         ]
         assert r == target
 
@@ -462,7 +462,7 @@ def test_open_date_ranges():
         r = [hit["date"] for hit in s.search(q, limit=None)]
         assert len(r) > 0
         target = [
-            d for d in domain if d >= datetime(2011, 1, 10, 6, 25, tzinfo=timezone.utc)
+            d for d in domain if d >= datetime(2011, 1, 10, 6, 25, tzinfo=UTC)
         ]
         assert r == target
 
@@ -470,7 +470,7 @@ def test_open_date_ranges():
         r = [hit["date"] for hit in s.search(q, limit=None)]
         assert len(r) > 0
         target = [
-            d for d in domain if d <= datetime(2011, 1, 30, 6, 25, tzinfo=timezone.utc)
+            d for d in domain if d <= datetime(2011, 1, 30, 6, 25, tzinfo=UTC)
         ]
         assert r == target
 
@@ -486,7 +486,7 @@ def test_negated_unlimited_ranges():
 
     domain = ascii_letters
 
-    dt = datetime.now(tz=timezone.utc)
+    dt = datetime.now(tz=UTC)
     for i, letter in enumerate(domain):
         w.add_document(id=letter, num=i, date=dt + timedelta(days=i))
     w.commit()

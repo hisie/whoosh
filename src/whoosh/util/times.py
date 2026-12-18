@@ -30,7 +30,7 @@ from __future__ import annotations
 import calendar
 import copy
 from collections.abc import Collection
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 from typing import cast
 
 # Module-level aliases so annotations still resolve to these types inside the
@@ -255,7 +255,7 @@ class adatetime:
             s = 0
         if ms is None:
             ms = 0
-        return datetime(y, m, d, h, mn, s, ms, tzinfo=timezone.utc)
+        return datetime(y, m, d, h, mn, s, ms, tzinfo=UTC)
 
     def ceil(self) -> datetime:
         """Returns a ``datetime`` version of this object with all unspecified
@@ -293,7 +293,7 @@ class adatetime:
             s = 59
         if ms is None:
             ms = 999999
-        return datetime(y, m, d, h, mn, s, ms, tzinfo=timezone.utc)
+        return datetime(y, m, d, h, mn, s, ms, tzinfo=UTC)
 
     def disambiguated(self, basedate: datetime | None = None) -> datetime | timespan:
         """Returns either a ``datetime`` or unambiguous ``timespan`` version
@@ -315,7 +315,7 @@ class adatetime:
         """
 
         if basedate is None:
-            basedate = datetime.now(tz=timezone.utc)
+            basedate = datetime.now(tz=UTC)
         dt = self
         if not is_ambiguous(dt):
             return cast("datetime", fix(dt))
@@ -375,7 +375,7 @@ class timespan:
         """
 
         if basedate is None:
-            basedate = datetime.now(tz=timezone.utc)
+            basedate = datetime.now(tz=UTC)
 
         # - If year is in start but not end, use basedate.year for end
         # -- If year is in start but not end, but startdate is > basedate,
@@ -566,5 +566,5 @@ def fix(at: datetime | adatetime) -> datetime | adatetime:
         minute=at.minute,
         second=at.second,
         microsecond=at.microsecond,
-        tzinfo=timezone.utc,
+        tzinfo=UTC,
     )

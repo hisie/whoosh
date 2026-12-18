@@ -1,5 +1,5 @@
 import inspect
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timezone
 
 from whoosh import analysis, fields, formats, qparser, query
 from whoosh.filedb.filestore import RamStorage
@@ -72,7 +72,7 @@ def test_dateparser():
     def cb(arg):
         errs.append(arg)
 
-    basedate = datetime(2010, 9, 20, 15, 16, 6, 454000, tzinfo=timezone.utc)
+    basedate = datetime(2010, 9, 20, 15, 16, 6, 454000, tzinfo=UTC)
     qp.add_plugin(dateparse.DateParserPlugin(basedate, callback=cb))
 
     q = qp.parse("hello date:'last tuesday'")
@@ -121,7 +121,7 @@ def test_dateparser():
 def test_date_range():
     schema = fields.Schema(text=fields.TEXT, date=fields.DATETIME)
     qp = qparser.QueryParser("text", schema)
-    basedate = datetime(2010, 9, 20, 15, 16, 6, 454000, tzinfo=timezone.utc)
+    basedate = datetime(2010, 9, 20, 15, 16, 6, 454000, tzinfo=UTC)
     qp.add_plugin(dateparse.DateParserPlugin(basedate))
 
     q = qp.parse("date:['30 march' to 'next wednesday']")
@@ -158,7 +158,7 @@ def test_date_range():
 def test_daterange_multi():
     schema = fields.Schema(text=fields.TEXT, start=fields.DATETIME, end=fields.DATETIME)
     qp = qparser.QueryParser("text", schema)
-    basedate = datetime(2010, 9, 20, 15, 16, 6, 454000, tzinfo=timezone.utc)
+    basedate = datetime(2010, 9, 20, 15, 16, 6, 454000, tzinfo=UTC)
     qp.add_plugin(dateparse.DateParserPlugin(basedate))
 
     q = qp.parse("start:[2008 to] AND end:[2011 to 2011]")
@@ -182,8 +182,8 @@ def test_daterange_empty_field():
     with ix.searcher() as s:
         q = query.DateRange(
             "test",
-            datetime.fromtimestamp(86400, tz=timezone.utc),
-            datetime.now(tz=timezone.utc),
+            datetime.fromtimestamp(86400, tz=UTC),
+            datetime.now(tz=UTC),
         )
         r = s.search(q)
         assert len(r) == 0
@@ -193,7 +193,7 @@ def test_free_dates():
     a = analysis.StandardAnalyzer(stoplist=None)
     schema = fields.Schema(text=fields.TEXT(analyzer=a), date=fields.DATETIME)
     qp = qparser.QueryParser("text", schema)
-    basedate = datetime(2010, 9, 20, 15, 16, 6, 454000, tzinfo=timezone.utc)
+    basedate = datetime(2010, 9, 20, 15, 16, 6, 454000, tzinfo=UTC)
     qp.add_plugin(dateparse.DateParserPlugin(basedate, free=True))
 
     q = qp.parse("hello date:last tuesday")
@@ -395,7 +395,7 @@ def test_gtlt():
     assert q[0] == query.Term("a", "hello")
     # As of this writing, date ranges don't support startexcl/endexcl
     assert q[1] == query.DateRange(
-        "e", datetime(2001, 3, 29, 0, 0, tzinfo=timezone.utc), None
+        "e", datetime(2001, 3, 29, 0, 0, tzinfo=UTC), None
     )
     assert q[2] == query.Term("a", "there")
 

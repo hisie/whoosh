@@ -6,7 +6,7 @@ requires = [ "setuptools>=77" ]
 name = "whoosh4"
 description = """\
   Fast, pure-Python full-text indexing, search, and spell-checking library — the actively maintained Whoosh, running \
-  on Python 3.10-3.14.\
+  on Python 3.11-3.14.\
   """
 readme = "README.md"
 keywords = [
@@ -30,14 +30,13 @@ maintainers = [
 authors = [
   { name = "Matt Chaput", email = "matt@whoosh.ca" },
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
   "Natural Language :: English",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -72,7 +71,7 @@ dynamic.version = { attr = "whoosh.__version_str__" }
 # Existing ruff / tooling config preserved below.
 # ==========================================================================
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 lint.select = [
   "AIR",    # Airflow
   "ASYNC",  # flake8-async
@@ -188,8 +187,8 @@ files = [ "tests/typing_smoke.py" ]
 ignore_missing_imports = true
 follow_imports = "silent"
 # Type-check the public-API smoke fixture against Whoosh3's minimum floor
-# (3.10). This sets mypy's *checking target* only.
-python_version = "3.10"
+# (3.11). This sets mypy's *checking target* only.
+python_version = "3.11"
 warn_redundant_casts = true
 warn_unused_ignores = true
 

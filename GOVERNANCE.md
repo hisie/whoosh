@@ -48,7 +48,7 @@ individual:
    build-provenance attestations** tying each artifact to the exact workflow run
    and git tag. A successor maintainer inherits a chain you can audit.
 4. **Everything in the open.** Every change is a public PR with full diff and CI
-   (CPython 3.10–3.15, including free-threaded builds, plus `ruff`/`mypy`). There
+   (CPython 3.11–3.15, including free-threaded builds, plus `ruff`/`mypy`). There
    is no private branch or hidden build step to reconstruct.
 
 In short: the "single maintainer might vanish" risk is mitigated by making the

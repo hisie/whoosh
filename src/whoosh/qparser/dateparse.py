@@ -28,7 +28,7 @@
 import inspect
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 from whoosh.qparser import plugins, syntax
 from whoosh.qparser.taggers import Tagger
@@ -128,7 +128,7 @@ class ParserBase:
 
     def date_from(self, text, dt=None, pos=0, debug=-9999):
         if dt is None:
-            dt = datetime.now(tz=timezone.utc)
+            dt = datetime.now(tz=UTC)
 
         d, pos = self.parse(text, dt, pos, debug + 1)
         return d
@@ -755,7 +755,7 @@ class DateParser:
             their customization applies to range bounds too (issue #161).
         """
         if basedate is None:
-            basedate = datetime.now(tz=timezone.utc)
+            basedate = datetime.now(tz=UTC)
 
         parser = self.get_parser()
         if toend:
@@ -922,7 +922,7 @@ class DateParserPlugin(plugins.Plugin):
         """
 
         if basedate is None:
-            basedate = datetime.now(tz=timezone.utc)
+            basedate = datetime.now(tz=UTC)
         self.basedate = basedate
         if dateparser is None:
             dateparser = English()

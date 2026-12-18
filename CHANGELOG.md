@@ -6,6 +6,9 @@ All notable changes to this project are documented here. This project follows
 
 ## [Unreleased]
 
+### Removed
+- Python 3.10, end of life since October 2026. whoosh4 now needs Python 3.11 or newer.
+
 ## [4.0.0] - 2026-12-17
 
 ### Changed

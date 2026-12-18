@@ -35,7 +35,7 @@ standard supply-chain hygiene works regardless of who authored a change:
 - **Verify the attestation** with the [`pypi-attestations`][pa] CLI, which
   checks a downloaded file against its published provenance.
 - **Audit one diff.** Every change lands as a public PR with the full diff and
-  CI across CPython 3.10–3.15 (including the free-threaded builds), `ruff`, and
+  CI across CPython 3.11–3.15 (including the free-threaded builds), `ruff`, and
   `mypy`. Reviewing a single version-to-version diff is tractable.
 
 `whoosh4` is maintained by Diego Cebrian (@hisie). It is a fork of

@@ -206,7 +206,7 @@ Huge thanks to Matt Chaput, the Sygil-Dev maintainers and Priya Sundaram; this
 project stands entirely on their work, and their copyright and license are preserved.
 
 **Can you trust it?** Every change lands as a public PR with the full diff and CI
-across CPython 3.10–3.15 (including the free-threaded builds), PyPy 3.11, `ruff`,
+across CPython 3.11–3.15 (including the free-threaded builds), PyPy 3.11, `ruff`,
 and `mypy`, and releases are built by the public release workflow. See
 [`SECURITY.md`](SECURITY.md#release-integrity--provenance).
 

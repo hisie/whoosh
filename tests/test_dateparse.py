@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 from whoosh.qparser.dateparse import (
     English,
@@ -8,7 +8,7 @@ from whoosh.qparser.dateparse import (
     timespan,
 )
 
-basedate = datetime(2010, 9, 20, 15, 16, 6, 454000, tzinfo=timezone.utc)
+basedate = datetime(2010, 9, 20, 15, 16, 6, 454000, tzinfo=UTC)
 english = English()
 
 
@@ -102,36 +102,36 @@ def test_iso8601_through_full_parser(t=english):
     # the overall parse failed, returning None).
     assert_datespan(
         t.date_from("2023-05-17", basedate),
-        datetime(2023, 5, 17, 0, 0, 0, 0, tzinfo=timezone.utc),
-        datetime(2023, 5, 17, 23, 59, 59, 999999, tzinfo=timezone.utc),
+        datetime(2023, 5, 17, 0, 0, 0, 0, tzinfo=UTC),
+        datetime(2023, 5, 17, 23, 59, 59, 999999, tzinfo=UTC),
     )
     assert_datespan(
         t.date_from("2023-05-17 14:30", basedate),
-        datetime(2023, 5, 17, 14, 30, 0, 0, tzinfo=timezone.utc),
-        datetime(2023, 5, 17, 14, 30, 59, 999999, tzinfo=timezone.utc),
+        datetime(2023, 5, 17, 14, 30, 0, 0, tzinfo=UTC),
+        datetime(2023, 5, 17, 14, 30, 59, 999999, tzinfo=UTC),
     )
     # ISO "T" separator between date and time.
     assert_datespan(
         t.date_from("2023-05-17T14:30", basedate),
-        datetime(2023, 5, 17, 14, 30, 0, 0, tzinfo=timezone.utc),
-        datetime(2023, 5, 17, 14, 30, 59, 999999, tzinfo=timezone.utc),
+        datetime(2023, 5, 17, 14, 30, 0, 0, tzinfo=UTC),
+        datetime(2023, 5, 17, 14, 30, 59, 999999, tzinfo=UTC),
     )
     assert_datespan(
         t.date_from("2023-05-17T14:30:00", basedate),
-        datetime(2023, 5, 17, 14, 30, 0, 0, tzinfo=timezone.utc),
-        datetime(2023, 5, 17, 14, 30, 0, 999999, tzinfo=timezone.utc),
+        datetime(2023, 5, 17, 14, 30, 0, 0, tzinfo=UTC),
+        datetime(2023, 5, 17, 14, 30, 0, 999999, tzinfo=UTC),
     )
     # Year-month only.
     assert_datespan(
         t.date_from("2023-05", basedate),
-        datetime(2023, 5, 1, 0, 0, 0, 0, tzinfo=timezone.utc),
-        datetime(2023, 5, 31, 23, 59, 59, 999999, tzinfo=timezone.utc),
+        datetime(2023, 5, 1, 0, 0, 0, 0, tzinfo=UTC),
+        datetime(2023, 5, 31, 23, 59, 59, 999999, tzinfo=UTC),
     )
     # Natural-language forms must still work after the reorder.
     assert_datespan(
         t.date_from("may 17 2023", basedate),
-        datetime(2023, 5, 17, 0, 0, 0, 0, tzinfo=timezone.utc),
-        datetime(2023, 5, 17, 23, 59, 59, 999999, tzinfo=timezone.utc),
+        datetime(2023, 5, 17, 0, 0, 0, 0, tzinfo=UTC),
+        datetime(2023, 5, 17, 23, 59, 59, 999999, tzinfo=UTC),
     )
 
 
@@ -157,8 +157,8 @@ def test_month_precision_colon_time_not_misread(t=english):
     # must keep working (a real day is present, so the time attaches cleanly).
     assert_datespan(
         t.date_from("2026-08-10 15:00", basedate),
-        datetime(2026, 8, 10, 15, 0, 0, 0, tzinfo=timezone.utc),
-        datetime(2026, 8, 10, 15, 0, 59, 999999, tzinfo=timezone.utc),
+        datetime(2026, 8, 10, 15, 0, 0, 0, tzinfo=UTC),
+        datetime(2026, 8, 10, 15, 0, 59, 999999, tzinfo=UTC),
     )
     # Compact / dot / space date+time forms must be preserved (no ":" present).
     assert_adatetime(
@@ -204,25 +204,25 @@ def test_time_on_dayless_period_rejected(t=english):
     # and they must keep resolving to a span on the basedate.
     assert_datespan(
         t.date_from("3pm", basedate),
-        datetime(2010, 9, 20, 15, 0, 0, 0, tzinfo=timezone.utc),
-        datetime(2010, 9, 20, 15, 59, 59, 999999, tzinfo=timezone.utc),
+        datetime(2010, 9, 20, 15, 0, 0, 0, tzinfo=UTC),
+        datetime(2010, 9, 20, 15, 59, 59, 999999, tzinfo=UTC),
     )
     assert_datespan(
         t.date_from("12:30:45", basedate),
-        datetime(2010, 9, 20, 12, 30, 45, 0, tzinfo=timezone.utc),
-        datetime(2010, 9, 20, 12, 30, 45, 999999, tzinfo=timezone.utc),
+        datetime(2010, 9, 20, 12, 30, 45, 0, tzinfo=UTC),
+        datetime(2010, 9, 20, 12, 30, 45, 999999, tzinfo=UTC),
     )
     # A full date + time (real day present) must still resolve to an instant.
     assert_datespan(
         t.date_from("2026-08-10 15:00", basedate),
-        datetime(2026, 8, 10, 15, 0, 0, 0, tzinfo=timezone.utc),
-        datetime(2026, 8, 10, 15, 0, 59, 999999, tzinfo=timezone.utc),
+        datetime(2026, 8, 10, 15, 0, 0, 0, tzinfo=UTC),
+        datetime(2026, 8, 10, 15, 0, 59, 999999, tzinfo=UTC),
     )
     # A day-less period WITHOUT a time is unaffected (proper period span).
     assert_datespan(
         t.date_from("august 2026", basedate),
-        datetime(2026, 8, 1, 0, 0, 0, 0, tzinfo=timezone.utc),
-        datetime(2026, 8, 31, 23, 59, 59, 999999, tzinfo=timezone.utc),
+        datetime(2026, 8, 1, 0, 0, 0, 0, tzinfo=UTC),
+        datetime(2026, 8, 31, 23, 59, 59, 999999, tzinfo=UTC),
     )
 
 
@@ -637,7 +637,7 @@ def test_dateparserplugin_default_basedate():
     assert q is not None
 
     # An explicitly supplied basedate must still be respected.
-    bd = datetime(2020, 1, 1, tzinfo=timezone.utc)
+    bd = datetime(2020, 1, 1, tzinfo=UTC)
     plugin2 = DateParserPlugin(basedate=bd)
     assert plugin2.basedate == bd
 
@@ -648,7 +648,7 @@ def test_disambiguated_default_basedate():
     # raise "AttributeError: 'NoneType' object has no attribute 'year'" when a
     # missing field (e.g. the year of a range end) had to be filled from the
     # basedate. Both disambiguated() methods must default to the current time.
-    now = datetime.now(tz=timezone.utc)
+    now = datetime.now(tz=UTC)
 
     # adatetime.disambiguated() with no argument
     adt = adatetime(year=2009, month=10, day=31).disambiguated()
@@ -663,7 +663,7 @@ def test_disambiguated_default_basedate():
     assert d.end.year == now.year
 
     # An explicit basedate is still honoured.
-    bd = datetime(2020, 1, 1, tzinfo=timezone.utc)
+    bd = datetime(2020, 1, 1, tzinfo=UTC)
     d2 = timespan(
         adatetime(year=1970, month=10), adatetime(month=12, day=8)
     ).disambiguated(bd)
@@ -685,7 +685,7 @@ def _make_qp(dateparser):
     qp = QueryParser("id", schema)
     qp.add_plugin(
         DateParserPlugin(
-            basedate=datetime(2020, 1, 1, tzinfo=timezone.utc),
+            basedate=datetime(2020, 1, 1, tzinfo=UTC),
             dateparser=dateparser,
         )
     )
@@ -737,8 +737,8 @@ def test_161_range_semantics_unchanged_for_base_parser():
     qp = _make_qp(English())
     q = qp.parse("added:[2020-06-15 to 2020-07-15]")
     # start floored to the day, end ceiled to the day
-    assert q.startdate == datetime(2020, 6, 15, 0, 0, 0, 0, tzinfo=timezone.utc)
-    assert q.enddate == datetime(2020, 7, 15, 23, 59, 59, 999999, tzinfo=timezone.utc)
+    assert q.startdate == datetime(2020, 6, 15, 0, 0, 0, 0, tzinfo=UTC)
+    assert q.enddate == datetime(2020, 7, 15, 23, 59, 59, 999999, tzinfo=UTC)
 
 
 def test_dangling_separator_does_not_widen():
@@ -788,7 +788,7 @@ def test_time_lower_bound_to_concrete_instant_upper():
     ts = english.date_from("noon to now", basedate)
     assert ts.__class__ is timespan
     # noon today (12:00) through the basedate instant (15:16:06.454).
-    assert ts.start == datetime(2010, 9, 20, 12, 0, 0, 0, tzinfo=timezone.utc)
+    assert ts.start == datetime(2010, 9, 20, 12, 0, 0, 0, tzinfo=UTC)
     assert ts.end == basedate
 
     # A relative offset upper bound (also a concrete datetime) works too.

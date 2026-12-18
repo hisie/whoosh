@@ -7,7 +7,7 @@
 import os.path
 import random
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timezone
 
 from whoosh import fields, index
 
@@ -49,7 +49,7 @@ for segnum in range(3):
                 year=2000 + counter,
                 month=(counter % 12) + 1,
                 day=15,
-                tzinfo=timezone.utc,
+                tzinfo=UTC,
             )
 
             w.add_document(
