@@ -160,6 +160,11 @@ class PerDocumentWriter:
         # This method is intentionally left empty.
         pass
 
+    def cancel_doc(self):
+        """Abandons the current document. The writer discards the whole segment
+        afterwards, so codecs only need to make sure that closing still works.
+        """
+
     def close(self):
         # This method is intentionally left empty.
         pass

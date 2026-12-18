@@ -6,6 +6,13 @@ All notable changes to this project are documented here. This project follows
 
 ## [Unreleased]
 
+### Fixed
+- An error other than `ValueError` while adding a document no longer corrupts the
+  index. `add_document` now analyses the whole document before writing it, so the
+  failed document leaves nothing behind (before, even a `ValueError` could leave
+  its terms attached to the next document) and the writer can go on. If the
+  failure happens while writing, `commit()` cancels and raises `IndexingError`.
+
 ### Removed
 - Python 3.10, end of life since October 2026. whoosh4 now needs Python 3.11 or newer.
 

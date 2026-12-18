@@ -277,6 +277,7 @@ class W3PerDocWriter(base.PerDocWriterWithColumns):
 
     def cancel_doc(self):
         self._doccount -= 1
+        self._storedfields = None
         self._indoc = False
 
     def _column_filename(self, fieldname):

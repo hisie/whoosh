@@ -548,6 +548,9 @@ class IndexWriter:
 
 
 class SegmentWriter(IndexWriter):
+    # Set when a document could only be written in part
+    _failed = False
+
     def __init__(
         self,
         ix,
@@ -779,77 +782,107 @@ class SegmentWriter(IndexWriter):
 
     def add_document(self, **fields):
         self._check_state()
-        perdocwriter = self.perdocwriter
+        self._check_not_failed()
         schema = self.schema
         docnum = self.docnum
-        add_post = self.pool.add
 
         docboost = self._doc_boost(fields)
         fieldnames = sorted([name for name in fields if not name.startswith("_")])
         self._check_fields(schema, fieldnames)
 
+        # Analyse the whole document before writing any of it, so that an error
+        # raised here (by an analyzer, a field type, a bad value) leaves the
+        # writer exactly as it was and it can go on with the next document
+        postings = []
+        vectors = []
+        stored = []
+        columnvalues = []
+        for fieldname in fieldnames:
+            value = fields.get(fieldname)
+            if value is None:
+                continue
+            field = schema[fieldname]
+
+            length = 0
+            if field.indexed:
+                # TODO: Method for adding progressive field values, ie
+                # setting start_pos/start_char?
+                fieldboost = self._field_boost(fields, fieldname, docboost)
+                # Ask the field to return a list of (text, weight, vbytes)
+                # tuples
+                items = field.index(value)
+                # Only store the length if the field is marked scorable
+                scorable = field.scorable
+                # Collect the terms for the pool
+                for tbytes, freq, weight, vbytes in items:
+                    weight *= fieldboost
+                    if scorable:
+                        length += freq
+                    postings.append((fieldname, tbytes, docnum, weight, vbytes))
+
+            if field.separate_spelling():
+                spellfield = field.spelling_fieldname(fieldname)
+                for word in field.spellable_words(value):
+                    word = utf8encode(word)[0]
+
+                    postings.append((spellfield, word, 0, 1, vbytes))
+
+            vformat = field.vector
+            if vformat:
+                analyzer = field.analyzer
+                # Call the format's word_values method to get posting values
+                vitems = vformat.word_values(value, analyzer, mode="index")
+                # Remove unused frequency field from the tuple
+                vitems = sorted(
+                    (text, weight, vbytes) for text, _, weight, vbytes in vitems
+                )
+                vectors.append((fieldname, field, vitems))
+
+            # Allow a custom value for stored field/column
+            customval = fields.get(f"_stored_{fieldname}", value)
+
+            # The stored value and length for this field
+            sv = customval if field.stored else None
+            stored.append((fieldname, field, sv, length))
+
+            column = field.column_type
+            if column and customval is not None:
+                cv = field.to_column_value(customval)
+                columnvalues.append((fieldname, column, cv))
+
+        self._write_document(docnum, postings, vectors, stored, columnvalues)
+
+    def _write_document(self, docnum, postings, vectors, stored, columnvalues):
+        perdocwriter = self.perdocwriter
+        add_post = self.pool.add
+
         perdocwriter.start_doc(docnum)
         try:
-            for fieldname in fieldnames:
-                value = fields.get(fieldname)
-                if value is None:
-                    continue
-                field = schema[fieldname]
-
-                length = 0
-                if field.indexed:
-                    # TODO: Method for adding progressive field values, ie
-                    # setting start_pos/start_char?
-                    fieldboost = self._field_boost(fields, fieldname, docboost)
-                    # Ask the field to return a list of (text, weight, vbytes)
-                    # tuples
-                    items = field.index(value)
-                    # Only store the length if the field is marked scorable
-                    scorable = field.scorable
-                    # Add the terms to the pool
-                    for tbytes, freq, weight, vbytes in items:
-                        weight *= fieldboost
-                        if scorable:
-                            length += freq
-                        add_post((fieldname, tbytes, docnum, weight, vbytes))
-
-                if field.separate_spelling():
-                    spellfield = field.spelling_fieldname(fieldname)
-                    for word in field.spellable_words(value):
-                        word = utf8encode(word)[0]
-
-                        add_post((spellfield, word, 0, 1, vbytes))
-
-                vformat = field.vector
-                if vformat:
-                    analyzer = field.analyzer
-                    # Call the format's word_values method to get posting values
-                    vitems = vformat.word_values(value, analyzer, mode="index")
-                    # Remove unused frequency field from the tuple
-                    vitems = sorted(
-                        (text, weight, vbytes) for text, _, weight, vbytes in vitems
-                    )
-                    perdocwriter.add_vector_items(fieldname, field, vitems)
-
-                # Allow a custom value for stored field/column
-                customval = fields.get(f"_stored_{fieldname}", value)
-
-                # Add the stored value and length for this field to the per-
-                # document writer
-                sv = customval if field.stored else None
+            for item in postings:
+                add_post(item)
+            for fieldname, field, vitems in vectors:
+                perdocwriter.add_vector_items(fieldname, field, vitems)
+            for fieldname, field, sv, length in stored:
                 perdocwriter.add_field(fieldname, field, sv, length)
-
-                column = field.column_type
-                if column and customval is not None:
-                    cv = field.to_column_value(customval)
-                    perdocwriter.add_column_value(fieldname, column, cv)
-        except ValueError as ex:
+            for fieldname, column, cv in columnvalues:
+                perdocwriter.add_column_value(fieldname, column, cv)
+            perdocwriter.finish_doc()
+        except BaseException:
+            # Part of the document is already written and cannot be taken back:
+            # the segment must never be committed
+            self._failed = True
             perdocwriter.cancel_doc()
-            raise ex
+            raise
 
-        perdocwriter.finish_doc()
         self._added = True
         self.docnum += 1
+
+    def _check_not_failed(self):
+        if self._failed:
+            raise IndexingError(
+                "A document failed while it was being written, so this writer "
+                "cannot be committed. The index is unchanged."
+            )
 
     def doc_count(self):
         return self.docnum - self.docbase
@@ -934,6 +967,7 @@ class SegmentWriter(IndexWriter):
         # For use by a parent multiprocessing writer: Closes out the segment
         # but leaves the pool files intact so the parent can access them
         self._check_state()
+        self._check_not_failed()
         self.perdocwriter.close()
         self.fieldwriter.close()
         # Don't call self.pool.cleanup()! We want to grab the pool files.
@@ -1000,6 +1034,9 @@ class SegmentWriter(IndexWriter):
         """
 
         self._check_state()
+        if self._failed:
+            self.cancel()
+            self._check_not_failed()
         try:
             # Merge old segments if necessary
             finalsegments = self._merge_segments(mergetype, optimize, merge)

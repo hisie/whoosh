@@ -809,3 +809,62 @@ def test_cancel_failure_releases_writelock():
         except LockError:
             pytest.fail("WRITELOCK left held after failed cancel()")
         w2.cancel()
+
+
+# At module level: the schema, analyzers included, is pickled into the index
+class _Exploding(analysis.Filter):
+    def __call__(self, tokens):
+        for token in tokens:
+            if token.text == "boom":
+                raise RuntimeError("analyzer failure")
+            yield token
+
+
+def _exploding_schema():
+    ana = analysis.RegexTokenizer() | _Exploding()
+    # "a" sorts before "z", so "a" is analysed before the failure in "z"
+    return fields.Schema(
+        a=fields.TEXT(stored=True), z=fields.TEXT(analyzer=ana, stored=True)
+    )
+
+
+def test_failed_document_leaves_no_trace():
+    with TempIndex(_exploding_schema(), "failed_doc") as ix:
+        with ix.writer() as w:
+            w.add_document(a="first", z="one")
+            with pytest.raises(RuntimeError):
+                w.add_document(a="orphan", z="boom")
+            w.add_document(a="second", z="two")
+
+        with ix.searcher() as s:
+            assert s.doc_count() == 2
+            assert not s.search(query.Term("a", "orphan"))
+            assert [hit["a"] for hit in s.search(query.Every(), sortedby=None)] == [
+                "first",
+                "second",
+            ]
+
+
+def test_document_failing_while_written_is_not_committed():
+    schema = fields.Schema(a=fields.TEXT(stored=True))
+    with TempIndex(schema, "half_written") as ix:
+        with ix.writer() as w:
+            w.add_document(a="kept")
+
+        w = ix.writer()
+        with pytest.raises(TypeError):
+            # A lock cannot be pickled, so it fails while being stored
+            w.add_document(a="lost", _stored_a=threading.Lock())
+        with pytest.raises(writing.IndexingError):
+            w.add_document(a="after")
+        with pytest.raises(writing.IndexingError):
+            w.commit()
+
+        # The index is intact and unlocked
+        with ix.writer() as w:
+            w.add_document(a="next")
+        with ix.searcher() as s:
+            assert sorted(hit["a"] for hit in s.search(query.Every())) == [
+                "kept",
+                "next",
+            ]
