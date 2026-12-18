@@ -394,9 +394,7 @@ def test_gtlt():
     assert len(q) == 3
     assert q[0] == query.Term("a", "hello")
     # As of this writing, date ranges don't support startexcl/endexcl
-    assert q[1] == query.DateRange(
-        "e", datetime(2001, 3, 29, 0, 0, tzinfo=UTC), None
-    )
+    assert q[1] == query.DateRange("e", datetime(2001, 3, 29, 0, 0, tzinfo=UTC), None)
     assert q[2] == query.Term("a", "there")
 
     q = qp.parse("a:> alfa c:<= bravo")

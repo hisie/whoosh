@@ -440,17 +440,13 @@ def test_open_date_ranges():
         q = qp.parse("[2011-01-10 to]")
         r = [hit["date"] for hit in s.search(q, limit=None)]
         assert len(r) > 0
-        target = [
-            d for d in domain if d >= datetime(2011, 1, 10, 6, 25, tzinfo=UTC)
-        ]
+        target = [d for d in domain if d >= datetime(2011, 1, 10, 6, 25, tzinfo=UTC)]
         assert r == target
 
         q = qp.parse("[to 2011-01-30]")
         r = [hit["date"] for hit in s.search(q, limit=None)]
         assert len(r) > 0
-        target = [
-            d for d in domain if d <= datetime(2011, 1, 30, 6, 25, tzinfo=UTC)
-        ]
+        target = [d for d in domain if d <= datetime(2011, 1, 30, 6, 25, tzinfo=UTC)]
         assert r == target
 
         # With date parser
@@ -461,17 +457,13 @@ def test_open_date_ranges():
         q = qp.parse("[10 jan 2011 to]")
         r = [hit["date"] for hit in s.search(q, limit=None)]
         assert len(r) > 0
-        target = [
-            d for d in domain if d >= datetime(2011, 1, 10, 6, 25, tzinfo=UTC)
-        ]
+        target = [d for d in domain if d >= datetime(2011, 1, 10, 6, 25, tzinfo=UTC)]
         assert r == target
 
         q = qp.parse("[to 30 jan 2011]")
         r = [hit["date"] for hit in s.search(q, limit=None)]
         assert len(r) > 0
-        target = [
-            d for d in domain if d <= datetime(2011, 1, 30, 6, 25, tzinfo=UTC)
-        ]
+        target = [d for d in domain if d <= datetime(2011, 1, 30, 6, 25, tzinfo=UTC)]
         assert r == target
 
 
