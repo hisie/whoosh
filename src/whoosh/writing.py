@@ -60,6 +60,8 @@ from whoosh.util.filelock import try_for
 from whoosh.util.text import utf8encode
 
 if TYPE_CHECKING:
+    from types import TracebackType
+
     from whoosh.fields import FieldType
     from whoosh.query import Query
     from whoosh.reading import IndexReader
@@ -246,7 +248,12 @@ class IndexWriter:
     def __enter__(self) -> IndexWriter:
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
         if exc_type:
             self.cancel()
         else:
@@ -445,22 +452,24 @@ class IndexWriter:
         raise NotImplementedError
 
     @abstractmethod
-    def add_reader(self, reader):
+    def add_reader(self, reader: IndexReader) -> None:
         raise NotImplementedError
 
-    def _doc_boost(self, fields, default=1.0):
+    def _doc_boost(self, fields: dict[str, Any], default: float = 1.0) -> float:
         if "_boost" in fields:
             return float(fields["_boost"])
         else:
             return default
 
-    def _field_boost(self, fields, fieldname, default=1.0):
+    def _field_boost(
+        self, fields: dict[str, Any], fieldname: str, default: float = 1.0
+    ) -> float:
         if (boostkw := f"_{fieldname}_boost") in fields:
             return float(fields[boostkw])
         else:
             return default
 
-    def _unique_fields(self, fields):
+    def _unique_fields(self, fields: dict[str, Any]) -> list[str]:
         # Check which of the supplied fields are unique
         unique_fields = [
             name

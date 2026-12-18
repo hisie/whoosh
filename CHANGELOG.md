@@ -6,6 +6,10 @@ All notable changes to this project are documented here. This project follows
 
 ## [Unreleased]
 
+### Changed
+- Type hints for `RefBytesColumn`, its writer and reader, and the remaining
+  `IndexWriter` base-class helpers.
+
 ### Fixed
 - An error other than `ValueError` while adding a document no longer corrupts the
   index. `add_document` now analyses the whole document before writing it, so the
