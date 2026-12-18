@@ -845,6 +845,13 @@ def test_failed_document_leaves_no_trace():
             ]
 
 
+class _Unstorable:
+    """A stored value that fails only when the document is being written."""
+
+    def __reduce__(self):
+        raise TypeError("cannot be stored")
+
+
 def test_document_failing_while_written_is_not_committed():
     schema = fields.Schema(a=fields.TEXT(stored=True))
     with TempIndex(schema, "half_written") as ix:
@@ -853,8 +860,7 @@ def test_document_failing_while_written_is_not_committed():
 
         w = ix.writer()
         with pytest.raises(TypeError):
-            # A lock cannot be pickled, so it fails while being stored
-            w.add_document(a="lost", _stored_a=threading.Lock())
+            w.add_document(a="lost", _stored_a=_Unstorable())
         with pytest.raises(writing.IndexingError):
             w.add_document(a="after")
         with pytest.raises(writing.IndexingError):
