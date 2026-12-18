@@ -6,6 +6,8 @@ All notable changes to this project are documented here. This project follows
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-18
+
 ### Changed
 - Type hints for `RefBytesColumn`, its writer and reader, and the remaining
   `IndexWriter` base-class helpers.
